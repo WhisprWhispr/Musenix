@@ -7,13 +7,25 @@
 
 [[redirects]]
   from = "/download/android"
-  to = "/downloads/MusenixMusical-1.0.0.apk"
+  to = "/downloads/MUSENIX-Musical.apk"
   status = 302
   force = true
 
 [[redirects]]
   from = "/download/apk"
-  to = "/downloads/MusenixMusical-1.0.0.apk"
+  to = "/downloads/MUSENIX-Musical.apk"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/downloads/MusenixMusical-2.0.0.apk"
+  to = "/downloads/MUSENIX-Musical.apk"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/downloads/MusenixMusical-1.0.0.apk"
+  to = "/downloads/MUSENIX-Musical.apk"
   status = 302
   force = true
 
@@ -70,87 +82,3 @@
   to = "/api/info.json"
   status = 200
   force = true
-
-[[headers]]
-  for = "/download/android"
-  [headers.values]
-    Content-Type = "application/vnd.android.package-archive"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0.apk\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/download/apk"
-  [headers.values]
-    Content-Type = "application/vnd.android.package-archive"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0.apk\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/downloads/MusenixMusical-1.0.0.apk"
-  [headers.values]
-    Content-Type = "application/vnd.android.package-archive"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0.apk\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/download/ios"
-  [headers.values]
-    Content-Type = "application/octet-stream"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0.ipa\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/download/ipa"
-  [headers.values]
-    Content-Type = "application/octet-stream"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0.ipa\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/downloads/MusenixMusical-1.0.0.ipa"
-  [headers.values]
-    Content-Type = "application/octet-stream"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0.ipa\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/downloads/musenix-musical.mobileconfig"
-  [headers.values]
-    Content-Type = "application/x-apple-aspen-config"
-    Content-Disposition = "attachment; filename=\"musenix-musical.mobileconfig\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/download/ios-profile"
-  [headers.values]
-    Content-Type = "application/x-apple-aspen-config"
-    Content-Disposition = "attachment; filename=\"musenix-musical.mobileconfig\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/download/windows"
-  [headers.values]
-    Content-Type = "application/zip"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0-windows.zip\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/download/win"
-  [headers.values]
-    Content-Type = "application/zip"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0-windows.zip\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/download/pc"
-  [headers.values]
-    Content-Type = "application/zip"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0-windows.zip\""
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/downloads/MusenixMusical-1.0.0-windows.zip"
-  [headers.values]
-    Content-Type = "application/zip"
-    Content-Disposition = "attachment; filename=\"MusenixMusical-1.0.0-windows.zip\""
-    Cache-Control = "no-cache"

@@ -3,65 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>MUSENIX Musical — Feel The Music, Live The Moment. (Unduh Android & iOS)</title>
-  
-  <!-- Meta SEO & Social Sharing -->
-  <meta name="description" content="Aplikasi streaming musik modern tanpa batas. Kualitas audio master, lirik real-time, kontrol pemutar melayang, dan bebas potongan 30 detik. Unduh untuk Android & iOS.">
-  <meta name="theme-color" content="#080810">
+  <title>MUSENIX Musical — Musik &amp; Video Musik dalam Satu Aplikasi</title>
+
+  <meta name="description" content="MUSENIX Musical menggabungkan streaming musik audio studio, lirik sinkron, dan mode nonton video musik HD dengan dukungan Android, Android TV, iOS, dan Windows.">
+  <meta name="theme-color" content="#09090b">
   <meta property="og:title" content="MUSENIX Musical — Feel The Music, Live The Moment.">
-  <meta property="og:description" content="Streaming musik premium tanpa batas, durasi lagu penuh, dan kualitas suara studio. Unduh versi Android & iOS sekarang!">
+  <meta property="og:description" content="Mode Musik &amp; Mode Video dalam satu aplikasi. Unduh versi Android, iOS, dan Windows.">
   <meta property="og:image" content="/images/logo.png">
   <meta property="og:type" content="website">
 
-  <!-- Favicon / Vicon Web -->
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/images/logo.png">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="/css/style.css?v=2.0">
+  <link rel="stylesheet" href="/css/style.css?v=3.1">
 </head>
 <body>
-
-  <!-- Ambient Glowing Radial Lights (Contained) -->
-  <div class="ambient-glow-wrapper">
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
-    <div class="ambient-glow glow-3"></div>
-  </div>
 
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="container">
       <a href="#" class="brand-logo">
-        <img src="/images/logo.png" alt="MUSENIX Musical Logo">
+        <img src="/images/logo.png" alt="MUSENIX Musical">
         <span class="brand-text">MUSENIX</span>
-        <span class="badge-live">Pro</span>
+        <span class="brand-sub">Musical</span>
       </a>
 
       <ul class="nav-links">
         <li><a href="#fitur">Fitur</a></li>
-        <li><a href="#player-demo">Live Demo</a></li>
-        <li><a href="#download" onclick="selectTab('tab-android')">Versi Android</a></li>
-        <li><a href="#download" onclick="selectTab('tab-ios')">Versi iOS</a></li>
-        <li><a href="#download" onclick="selectTab('tab-windows')">Versi Windows</a></li>
-        <li><a href="#spesifikasi">Spesifikasi</a></li>
+        <li><a href="#player-demo">Coba Audio</a></li>
+        <li><a href="#download" onclick="selectTab('tab-android')">Unduh</a></li>
+        <li><a href="#spesifikasi">Perbandingan</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="#download" class="btn btn-primary nav-download-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span class="btn-text-full">Unduh Aplikasi</span>
+        <a href="/downloads/MUSENIX-Musical.apk" download="MUSENIX Musical.apk" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-text-full">Unduh v2.0.0</span>
           <span class="btn-text-short">Unduh</span>
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Menu Navigasi Mobile">
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu Navigasi">
           <span class="bar bar-1"></span>
           <span class="bar bar-2"></span>
           <span class="bar bar-3"></span>
@@ -70,167 +57,141 @@
     </div>
   </header>
 
-  <!-- MOBILE NAVIGATION DRAWER -->
+  <!-- MOBILE DRAWER -->
   <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
-  <aside class="mobile-nav" id="mobileNav" aria-label="Menu Navigasi Mobile">
+  <aside class="mobile-nav" id="mobileNav" aria-label="Navigasi Mobile">
     <div class="mobile-nav-header">
       <div class="brand-logo">
-        <img src="/images/logo.png" alt="MUSENIX Logo">
-        <span class="brand-text">MUSENIX</span>
-        <span class="badge-live">Pro</span>
+        <img src="/images/logo.png" alt="MUSENIX Musical">
+        <span class="brand-text">MUSENIX Musical</span>
       </div>
       <button class="mobile-nav-close" id="mobileNavClose" aria-label="Tutup Menu">&times;</button>
     </div>
 
-    <div class="mobile-nav-body">
-      <ul class="mobile-nav-links">
-        <li><a href="#fitur" class="mobile-nav-link"><span class="icon">✨</span> Fitur Unggulan</a></li>
-        <li><a href="#player-demo" class="mobile-nav-link" onclick="goToPlayerDemo(); closeMobileNav();"><span class="icon">🎧</span> Live Demo Audio</a></li>
-        <li><a href="#download" class="mobile-nav-link" onclick="selectTab('tab-android'); closeMobileNav();"><span class="icon">🤖</span> Unduh Versi Android (APK)</a></li>
-        <li><a href="#download" class="mobile-nav-link" onclick="selectTab('tab-ios'); closeMobileNav();"><span class="icon">🍏</span> Unduh Versi Apple iOS</a></li>
-        <li><a href="#download" class="mobile-nav-link" onclick="selectTab('tab-windows'); closeMobileNav();"><span class="icon">💻</span> Unduh Versi Windows (PC)</a></li>
-        <li><a href="#spesifikasi" class="mobile-nav-link"><span class="icon">📊</span> Perbandingan Spesifikasi</a></li>
-        <li><a href="#faq" class="mobile-nav-link"><span class="icon">❓</span> Tanya Jawab (FAQ)</a></li>
-        <li><a href="/images/musenix-poster.png" download="MUSENIX-Story-Poster.png" class="mobile-nav-link" target="_blank"><span class="icon">📸</span> Poster Promosi (IG Story)</a></li>
-        <li><a href="javascript:void(0)" onclick="openModal('helpModal'); closeMobileNav();" class="mobile-nav-link"><span class="icon">💬</span> Pusat Bantuan Resmi</a></li>
-      </ul>
+    <ul class="mobile-nav-links">
+      <li><a href="#fitur" class="mobile-nav-link">Fitur Utama</a></li>
+      <li><a href="#player-demo" class="mobile-nav-link" onclick="goToPlayerDemo(); closeMobileNav();">Coba Pemutar Audio</a></li>
+      <li><a href="#download" class="mobile-nav-link" onclick="selectTab('tab-android'); closeMobileNav();">Unduh Android (APK)</a></li>
+      <li><a href="#download" class="mobile-nav-link" onclick="selectTab('tab-ios'); closeMobileNav();">Pasang iPhone &amp; iPad</a></li>
+      <li><a href="#download" class="mobile-nav-link" onclick="selectTab('tab-windows'); closeMobileNav();">Unduh Windows (PC)</a></li>
+      <li><a href="#spesifikasi" class="mobile-nav-link">Spesifikasi Platform</a></li>
+      <li><a href="#faq" class="mobile-nav-link">Pertanyaan Umum</a></li>
+      <li><a href="javascript:void(0)" onclick="openModal('helpModal'); closeMobileNav();" class="mobile-nav-link">Pusat Bantuan</a></li>
+    </ul>
 
-      <div class="mobile-nav-actions">
-        <a href="/downloads/MusenixMusical-1.0.0.apk" download="MusenixMusical-1.0.0.apk" class="btn btn-android" style="width: 100%; justify-content: center;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.414 13.8533 8.086 12 8.086s-3.5902.328-5.1368.8637L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
-          Unduh APK Android (87.1 MB)
-        </a>
-        <a href="#download" onclick="selectTab('tab-ios'); closeMobileNav();" class="btn btn-ios" style="width: 100%; justify-content: center; margin-top: 10px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2.02.6-2.67 1.34-.56.63-.98 1.67-.85 2.7.99.08 2.01-.46 2.6-1.17z"/></svg>
-          Instal di iPhone / iPad
-        </a>
-      </div>
+    <div class="mobile-nav-actions">
+      <a href="/downloads/MUSENIX-Musical.apk" download="MUSENIX Musical.apk" class="btn btn-primary" style="width: 100%;">
+        Unduh Android APK v2.0.0 (52.1 MB)
+      </a>
+      <a href="#download" onclick="selectTab('tab-ios'); closeMobileNav();" class="btn btn-outline" style="width: 100%;">
+        Opsi iOS &amp; Windows
+      </a>
     </div>
   </aside>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
   <section class="hero">
     <div class="container">
       <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-tag">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            Feel The Music, Live The Moment.
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Rilis Terbaru v2.0.0 &middot; Android, Android TV, iOS &amp; Windows</span>
           </div>
+
           <h1 class="hero-title">
-            Streaming Musik Premium <br class="desktop-only">
-            <span class="gradient-text">Tanpa Batas & Durasi Full</span>
+            Satu aplikasi untuk <span class="accent-word">dengar musik</span> dan tonton video musik.
           </h1>
+
           <p class="hero-description">
-            Nikmati jutaan lagu lokal dan internasional dengan kualitas audio master berdefinisi tinggi. Bebas potongan 30 detik, equalizer studio cerdas, lirik karaoke sinkron, dan kontrol pemutar melayang.
+            MUSENIX Musical v2.0.0 membawa navigasi kapsul melayang bergaya iOS, Floating Island Mini Player, Mode Musik &amp; Mode Video (MUSENIX Watch) dengan unduh MP4 offline, Kenali Lagu nyata lewat mikrofon, serta fitur Pasangan Musik Terdekat berbasis GPS.
           </p>
 
-          <!-- MULTI-PLATFORM DOWNLOAD BUTTONS -->
-          <div class="hero-download-buttons">
-            <!-- Android Button -->
-            <a href="/downloads/MusenixMusical-1.0.0.apk" download="MusenixMusical-1.0.0.apk" class="download-pill-btn" id="heroBtnAndroid">
-              <div class="icon-wrap icon-android">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.414 13.8533 8.086 12 8.086s-3.5902.328-5.1368.8637L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/>
-                </svg>
-              </div>
-              <div class="text-wrap">
-                <span>Unduh untuk</span>
-                <strong>Android (APK)</strong>
-              </div>
+          <div class="hero-cta-row">
+            <a href="/downloads/MUSENIX-Musical.apk" download="MUSENIX Musical.apk" class="btn btn-accent btn-lg" id="heroBtnAndroid">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh Android v2.0.0 (52.1 MB)
             </a>
-
-            <!-- iOS Button -->
-            <a href="#download" onclick="selectTab('tab-ios')" class="download-pill-btn" id="heroBtnIos">
-              <div class="icon-wrap icon-ios">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2.02.6-2.67 1.34-.56.63-.98 1.67-.85 2.7.99.08 2.01-.46 2.6-1.17z"/>
-                </svg>
-              </div>
-              <div class="text-wrap">
-                <span>Pasang untuk</span>
-                <strong>iPhone (iOS)</strong>
-              </div>
-            </a>
-
-            <!-- Windows Button -->
-            <a href="#download" onclick="selectTab('tab-windows')" class="download-pill-btn" id="heroBtnWindows">
-              <div class="icon-wrap icon-windows">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.902-1.799"/>
-                </svg>
-              </div>
-              <div class="text-wrap">
-                <span>Unduh untuk</span>
-                <strong>Windows (PC)</strong>
-              </div>
+            <a href="#player-demo" class="btn btn-outline btn-lg" onclick="goToPlayerDemo(); return false;">
+              Dengarkan Cuplikan
             </a>
           </div>
 
-          <!-- Play Store Coming Soon Banner -->
-          <div class="playstore-coming-soon-banner">
-            <div class="playstore-badge-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M3.609 1.814L13.793 12 3.61 22.186c-.365-.327-.61-.83-.61-1.428V3.242c0-.598.245-1.101.61-1.428z" fill="#00E5FF"/>
-                <path d="M17.18 8.613L4.99 1.579c-.48-.277-.96-.245-1.381.235L13.793 12l3.387-3.387z" fill="#00F076"/>
-                <path d="M17.18 15.387l-3.387-3.387L3.61 22.186c.421.48.901.512 1.38.235l12.19-7.034z" fill="#FF3A44"/>
-                <path d="M21.391 11.026l-4.211-2.413L13.793 12l3.387 3.387 4.211-2.413c.812-.468.812-1.48 0-1.948z" fill="#FFA500"/>
-              </svg>
-            </div>
-            <div class="playstore-banner-text">
-              <span class="ps-tag">COMING SOON</span>
-              <span class="ps-msg">Aplikasi akan segera rilis di <strong>Google Play Store</strong>!</span>
-            </div>
+          <div class="platform-quick-links">
+            <span>Platform lain:</span>
+            <a href="#download" onclick="selectTab('tab-ios')">iPhone &amp; iPad (iOS)</a>
+            <span>&middot;</span>
+            <a href="#download" onclick="selectTab('tab-windows')">Windows PC</a>
+            <span>&middot;</span>
+            <span>Google Play Store segera hadir</span>
           </div>
 
-          <div class="hero-stats">
-            <div class="stat-item">
-              <strong>50M+</strong>
-              <span>Lagu Penuh</span>
+          <div class="hero-meta-strip">
+            <div class="meta-cell">
+              <strong class="mono">2 Mode</strong>
+              <span>Musik &amp; Watch HD</span>
             </div>
-            <div class="stat-item">
-              <strong>0 Detik</strong>
-              <span>Bebas Potongan 30s</span>
+            <div class="meta-cell">
+              <strong class="mono">Durasi Penuh</strong>
+              <span>Tanpa batas 30 detik</span>
             </div>
-            <div class="stat-item">
-              <strong>100%</strong>
-              <span>Kualitas Studio HD</span>
+            <div class="meta-cell">
+              <strong class="mono">v2.0.0</strong>
+              <span>Rilis stabil 52.1 MB</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Visual Mockup -->
-        <div class="hero-mockup-wrap">
-          <div class="phone-mockup">
-            <div class="phone-screen">
-              <div class="phone-notch"></div>
-              <div class="player-cover"></div>
-              <div class="player-info">
-                <h4>Nadhif Basalamah - Penjaga Hati</h4>
-                <p>Nadhif Basalamah • MUSENIX Master HD</p>
+        <!-- CLEAN HARDWARE PREVIEW -->
+        <div class="device-stage">
+          <div class="device-frame">
+            <div class="device-screen">
+              <div class="device-status-bar">
+                <span>MUSENIX</span>
+                <span>48kHz &middot; STEREO</span>
               </div>
-              <div class="player-progress">
-                <div class="player-progress-bar"></div>
+
+              <div class="device-mode-switch">
+                <div class="device-mode-pill active">Mode Musik</div>
+                <div class="device-mode-pill">Mode Video</div>
               </div>
-              <div class="player-times">
-                <span>1:45</span>
-                <span>4:18</span>
+
+              <div class="device-artwork">
+                <img src="/images/logo.png" alt="MUSENIX Artwork">
+                <span class="device-artwork-caption">Studio Playback</span>
               </div>
-              <div class="player-controls">
-                <button class="control-btn" aria-label="Shuffle">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+
+              <div class="device-track-meta">
+                <div>
+                  <h4>Penjaga Hati</h4>
+                  <p>Nadhif Basalamah</p>
+                </div>
+                <span class="quality-tag">HD</span>
+              </div>
+
+              <div class="device-progress-track">
+                <div class="device-progress-fill"></div>
+              </div>
+              <div class="device-times">
+                <span>01:45</span>
+                <span>04:18</span>
+              </div>
+
+              <div class="device-controls">
+                <button class="device-ctrl-btn" type="button" aria-label="Acak">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                 </button>
-                <button class="control-btn" aria-label="Previous">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
+                <button class="device-ctrl-btn" type="button" aria-label="Sebelumnya">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
                 </button>
-                <button class="control-btn play" aria-label="Play">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <button class="device-ctrl-btn play" type="button" aria-label="Putar" onclick="goToPlayerDemo()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 </button>
-                <button class="control-btn" aria-label="Next">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+                <button class="device-ctrl-btn" type="button" aria-label="Selanjutnya">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
                 </button>
-                <button class="control-btn" aria-label="Repeat">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                <button class="device-ctrl-btn" type="button" aria-label="Ulang">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
                 </button>
               </div>
             </div>
@@ -240,949 +201,493 @@
     </div>
   </section>
 
-  <!-- CORE DOWNLOAD SECTION (DUAL CATEGORIES: ANDROID & IOS) -->
-  <section class="download-section" id="download">
+  <!-- FEATURES -->
+  <section class="section" id="fitur">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Pusat Unduhan Resmi</span>
-        <h2 class="section-title">Pilih Platform Perangkat Anda</h2>
+        <span class="section-kicker">Dirancang untuk Pemutaran Nyata</span>
+        <h2 class="section-title">Fokus pada audio jernih, video mulus, dan kendali yang langsung terasa.</h2>
         <p class="section-desc">
-          MUSENIX Musical tersedia untuk perangkat Android, Apple iOS, dan PC Windows. Pilih kategori di bawah ini untuk memulai unduhan dan panduan instalasi.
-        </p>
-      </div>
-
-      <!-- Category Switcher Tabs -->
-      <div class="download-category-tabs">
-        <button class="cat-tab-btn active" data-tab="tab-android" id="tabBtnAndroid">
-          <div class="tab-btn-icon icon-android">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.414 13.8533 8.086 12 8.086s-3.5902.328-5.1368.8637L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
-          </div>
-          <div class="tab-btn-info">
-            <span class="tab-btn-platform">Versi Android</span>
-            <span class="tab-btn-sub">APK Langsung</span>
-          </div>
-        </button>
-        <button class="cat-tab-btn" data-tab="tab-ios" id="tabBtnIos">
-          <div class="tab-btn-icon icon-ios">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2.02.6-2.67 1.34-.56.63-.98 1.67-.85 2.7.99.08 2.01-.46 2.6-1.17z"/></svg>
-          </div>
-          <div class="tab-btn-info">
-            <span class="tab-btn-platform">Versi Apple iOS</span>
-            <span class="tab-btn-sub">iPhone & iPad</span>
-          </div>
-        </button>
-        <button class="cat-tab-btn" data-tab="tab-windows" id="tabBtnWindows">
-          <div class="tab-btn-icon icon-windows">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.902-1.799"/></svg>
-          </div>
-          <div class="tab-btn-info">
-            <span class="tab-btn-platform">Versi Windows</span>
-            <span class="tab-btn-sub">PC & Laptop</span>
-          </div>
-        </button>
-      </div>
-
-      <!-- TAB 1: VERSI ANDROID CONTENT -->
-      <div class="cat-tab-content active" id="tab-android">
-        <div class="category-card card-android">
-          <div class="card-grid">
-            <div class="card-main">
-              <span class="platform-badge badge-android">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-                Android Package Kit (APK)
-              </span>
-              <h3 class="card-title">MUSENIX Musical untuk Android</h3>
-              <p class="card-desc">
-                Instal versi rilis stabil langsung ke ponsel atau tablet Android Anda. Mendukung seluruh merek smartphone: Samsung, Xiaomi, Redmi, POCO, Vivo, Oppo, Realme, Infinix, Pixel, dan lainnya.
-              </p>
-
-              <!-- Specs Grid -->
-              <div class="spec-list">
-                <div class="spec-item">
-                  <span>Versi Rilis</span>
-                  <strong>v1.0.0 (Stable Release)</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Ukuran File</span>
-                  <strong id="apkFileSize">87.1 MB</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Kompatibilitas</span>
-                  <strong>Android 7.0 (Nougat) s/d Android 15+</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Arsitektur Mesin</span>
-                  <strong>ARM64-v8a (64-Bit Optimized)</strong>
-                </div>
-              </div>
-
-              <!-- Action Button -->
-              <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
-                <a href="/downloads/MusenixMusical-1.0.0.apk" download="MusenixMusical-1.0.0.apk" class="btn btn-android btn-lg" id="btnDownloadAndroid">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Unduh APK Resmi (Langsung)
-                </a>
-                <span style="font-size: 0.85rem; color: var(--text-gray);">
-                  🔒 Bebas Virus & Malware (Verified)
-                </span>
-              </div>
-
-              <!-- Play Store Coming Soon Card -->
-              <div class="playstore-card">
-                <div class="playstore-card-icon">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                    <path d="M3.609 1.814L13.793 12 3.61 22.186c-.365-.327-.61-.83-.61-1.428V3.242c0-.598.245-1.101.61-1.428z" fill="#00E5FF"/>
-                    <path d="M17.18 8.613L4.99 1.579c-.48-.277-.96-.245-1.381.235L13.793 12l3.387-3.387z" fill="#00F076"/>
-                    <path d="M17.18 15.387l-3.387-3.387L3.61 22.186c.421.48.901.512 1.38.235l12.19-7.034z" fill="#FF3A44"/>
-                    <path d="M21.391 11.026l-4.211-2.413L13.793 12l3.387 3.387 4.211-2.413c.812-.468.812-1.48 0-1.948z" fill="#FFA500"/>
-                  </svg>
-                </div>
-                <div class="playstore-card-text">
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <strong>Google Play Store</strong>
-                    <span class="badge-coming-soon">Coming Soon</span>
-                  </div>
-                  <p>Aplikasi MUSENIX Musical sedang dalam tahap peninjauan rilis resmi di Google Play Console. Sementara itu, Anda dapat langsung mengunduh dan memasang file APK resmi di atas.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Install Guide for Android -->
-            <div class="card-side">
-              <div class="steps-box">
-                <h4>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                  Cara Mudah Memasang di Android:
-                </h4>
-                <ul class="steps-list">
-                  <li>
-                    <span class="step-num">1</span>
-                    <div class="step-text">
-                      <strong>Unduh File APK</strong>
-                      <p>Ketuk tombol unduh di atas untuk menyimpan berkas APK ke penyimpanan perangkat.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="step-num">2</span>
-                    <div class="step-text">
-                      <strong>Izinkan Sumber Tidak Dikenal</strong>
-                      <p>Saat muncul notifikasi keamanan browser (Chrome/Edge), pilih <em>"Izinkan penginstalan dari sumber ini"</em>.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="step-num">3</span>
-                    <div class="step-text">
-                      <strong>Buka & Putar Musik</strong>
-                      <p>Ketuk tombol Pasang (Install), lalu buka MUSENIX Musical dan nikmati lagu favorit Anda!</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Quick QR Code -->
-              <div class="qr-box">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https://ixmusical.netlify.app/downloads/MusenixMusical-1.0.0.apk" alt="QR Code Unduh Android" width="120" height="120">
-                <p>Scan dengan kamera ponsel untuk unduh APK langsung</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: VERSI IOS CONTENT -->
-      <div class="cat-tab-content" id="tab-ios">
-        <div class="category-card card-ios">
-          <div class="card-grid">
-            <div class="card-main">
-              <span class="platform-badge badge-ios">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2.02.6-2.67 1.34-.56.63-.98 1.67-.85 2.7.99.08 2.01-.46 2.6-1.17z"/></svg>
-                Apple iOS Platform
-              </span>
-              <h3 class="card-title">MUSENIX Musical untuk iPhone & iPad</h3>
-              <p class="card-desc">
-                Berkas paket resmi aplikasi MUSENIX versi iOS siap diunduh. Tersedia berkas paket biner <strong>.IPA</strong> untuk sideloading instan, profil instalasi langsung <strong>.mobileconfig</strong>, serta Web App Safari.
-              </p>
-
-              <!-- Specs Grid for iOS -->
-              <div class="spec-list">
-                <div class="spec-item">
-                  <span>Versi Rilis</span>
-                  <strong>v1.0.0 (iOS Production Package)</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Ukuran Berkas IPA</span>
-                  <strong id="ipaFileSize">15.8 MB</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Kompatibilitas</span>
-                  <strong>iOS 14.0 s/d iOS 18+ (iPhone & iPad)</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Fitur iOS Khusus</span>
-                  <strong>Background Audio Playback & Lock Screen Controls</strong>
-                </div>
-              </div>
-
-              <!-- Action Buttons for iOS -->
-              <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
-                <a href="/downloads/MusenixMusical-1.0.0.ipa" download="MusenixMusical-1.0.0.ipa" class="btn btn-ios btn-lg" id="btnDownloadIos">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Unduh Berkas .IPA Resmi (15.8 MB)
-                </a>
-                <a href="/downloads/musenix-musical.mobileconfig" download="musenix-musical.mobileconfig" class="btn btn-secondary btn-lg" style="border-color: rgba(59, 130, 246, 0.4); color: #60a5fa;" title="Pasang profil langsung ke iPhone">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                  Pasang via Profil (.mobileconfig)
-                </a>
-              </div>
-            </div>
-
-            <!-- Install Guide for iOS -->
-            <div class="card-side" id="cara-ios">
-              <div class="steps-box">
-                <h4>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                  Cara Memasang Berkas .IPA di iPhone:
-                </h4>
-                <ul class="steps-list">
-                  <li>
-                    <span class="step-num">1</span>
-                    <div class="step-text">
-                      <strong>Unduh Berkas .IPA</strong>
-                      <p>Ketuk tombol <em>Unduh Berkas .IPA</em> di atas untuk menyimpan file <code>MusenixMusical-1.0.0.ipa</code>.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="step-num">2</span>
-                    <div class="step-text">
-                      <strong>Pasang via Sideloadly / Scarlet / AltStore</strong>
-                      <p>Buka aplikasi penandatangan sideload (seperti <em>Scarlet</em>, <em>Sideloadly</em> di PC/Mac, atau <em>AltStore</em>/<em>TrollStore</em>), lalu pilih berkas IPA yang sudah diunduh.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="step-num">3</span>
-                    <div class="step-text">
-                      <strong>Buka & Percayai Sertifikat</strong>
-                      <p>Buka menu <em>Pengaturan iPhone $\rightarrow$ Umum $\rightarrow$ VPN & Manajemen Perangkat</em>, lalu ketuk <em>Percayai (Trust)</em>. MUSENIX siap digunakan!</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Or 1-Click Safari Method -->
-              <div class="steps-box" style="margin-top: 16px; background: rgba(59, 130, 246, 0.08); border-color: rgba(59, 130, 246, 0.25);">
-                <h4 style="color: #60a5fa;">
-                  💡 Opsi Cepat Tanpa PC (Safari Home Screen):
-                </h4>
-                <p style="font-size: 0.88rem; color: var(--text-gray); margin-bottom: 8px;">
-                  Buka web ini di <strong>Safari iPhone</strong> $\rightarrow$ tap tombol <strong>Share</strong> (kotak panah atas) $\rightarrow$ pilih <strong>"Add to Home Screen"</strong>. MUSENIX langsung aktif dengan tampilan layar penuh!
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: VERSI WINDOWS CONTENT -->
-      <div class="cat-tab-content" id="tab-windows">
-        <div class="category-card card-windows" style="border-color: rgba(0, 173, 239, 0.35);">
-          <div class="card-grid">
-            <div class="card-main">
-              <span class="platform-badge" style="background: rgba(0, 173, 239, 0.15); color: #00ADEF; border: 1px solid rgba(0, 173, 239, 0.4);">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.902-1.799"/></svg>
-                Windows Desktop Application (.ZIP / .EXE)
-              </span>
-              <h3 class="card-title">MUSENIX Musical untuk Windows</h3>
-              <p class="card-desc">
-                Putar jutaan lagu dengan kualitas Master Studio di PC atau laptop Anda. Lengkap dengan lirik berjalan realtime ala Spotify, equalizer pro, dan antarmuka desktop modern tanpa perlu emulator.
-              </p>
-
-              <!-- Specs Grid for Windows -->
-              <div class="spec-list">
-                <div class="spec-item">
-                  <span>Versi Rilis</span>
-                  <strong>v1.0.0 (Windows Desktop Release)</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Ukuran Berkas</span>
-                  <strong id="winFileSize">30.7 MB (.zip)</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Sistem Operasi</span>
-                  <strong>Windows 10 / Windows 11 (64-Bit)</strong>
-                </div>
-                <div class="spec-item">
-                  <span>Tipe Pemasangan</span>
-                  <strong>Portable Standalone (Bebas Instal Ribet)</strong>
-                </div>
-              </div>
-
-              <!-- Action Button for Windows -->
-              <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
-                <a href="/downloads/MusenixMusical-1.0.0-windows.zip" download="MusenixMusical-1.0.0-windows.zip" class="btn btn-lg" id="btnDownloadWindows" style="background: linear-gradient(135deg, #0078D7, #00C6FF); color: #fff; box-shadow: 0 4px 20px rgba(0, 120, 215, 0.4);">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Unduh Paket Windows (.ZIP / 30.7 MB)
-                </a>
-                <a href="/downloads/MusenixMusical.exe" download="MusenixMusical.exe" class="btn btn-lg" style="background: rgba(0, 198, 255, 0.12); color: #00C6FF; border: 1px solid rgba(0, 198, 255, 0.4);">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Unduh Berkas .EXE Langsung (43 KB)
-                </a>
-                <span style="font-size: 0.85rem; color: var(--text-gray);">
-                  🔒 Siap Pakai Langsung di PC / Laptop Windows
-                </span>
-              </div>
-            </div>
-
-            <!-- Install Guide for Windows -->
-            <div class="card-side" id="cara-windows">
-              <div class="steps-box">
-                <h4 style="color: #00C6FF;">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                  Cara Menjalankan di Windows:
-                </h4>
-                <ul class="steps-list">
-                  <li>
-                    <span class="step-num">1</span>
-                    <div class="step-text">
-                      <strong>Unduh & Ekstrak File ZIP</strong>
-                      <p>Unduh berkas <code>MusenixMusical-1.0.0-windows.zip</code>, lalu klik kanan dan pilih <em>Ekstrak Semua (Extract All)</em>.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="step-num">2</span>
-                    <div class="step-text">
-                      <strong>Klik Ganda pada File "MusenixMusical" (Application)</strong>
-                      <p>Buka folder hasil ekstrak dan klik ganda pada file <strong>MusenixMusical</strong> (tipe <em>Application</em> dengan ikon logo ungu M). <em>Catatan: Windows secara bawaan menyembunyikan ekstensi <code>.exe</code>, sehingga file executable terbaca sebagai nama aplikasi dengan tipe "Application".</em></p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="step-num">3</span>
-                    <div class="step-text">
-                      <strong>(Opsional) Pasang Pintasan Desktop</strong>
-                      <p>Klik ganda <code>Install-Shortcut.bat</code> untuk otomatis membuat icon pintasan MUSENIX Musical di Desktop PC Anda.</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE MUSIC PLAYER DEMO -->
-  <section class="player-demo-section" id="player-demo">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Uji Coba Suara Langsung</span>
-        <h2 class="section-title">Dengarkan Kualitas Master Audio</h2>
-        <p class="section-desc">
-          Coba pemutar musik interaktif langsung di peramban Anda. Rasakan kejernihan vokal dan bass mendalam tanpa perlu login.
-        </p>
-      </div>
-
-      <div class="web-player-card">
-        <div class="web-player-grid">
-          <div class="web-player-cover">
-            <img src="/images/logo.png" alt="MUSENIX Track Artwork">
-          </div>
-          <div class="web-player-details">
-            <h3 id="webTrackTitle">Penjaga Hati</h3>
-            <p id="webTrackArtist">Nadhif Basalamah</p>
-
-            <!-- Animated Equalizer Waveform -->
-            <div class="equalizer-wave" id="equalizerWave">
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-              <div class="equalizer-bar"></div>
-            </div>
-
-            <!-- Seekbar -->
-            <div class="web-seekbar-wrap">
-              <span id="webCurTime" style="font-size: 0.85rem; color: var(--text-gray); min-width: 36px;">0:00</span>
-              <input type="range" class="web-seekbar" id="webSeekbar" min="0" max="100" value="0">
-              <span id="webDurTime" style="font-size: 0.85rem; color: var(--text-muted); min-width: 36px;">4:18</span>
-            </div>
-
-            <!-- Controls -->
-            <div class="web-controls-row">
-              <div class="track-actions">
-                <button class="track-btn" id="webPrevBtn" aria-label="Previous Track">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
-                </button>
-                <button class="track-btn btn-play-big" id="webPlayBtn" aria-label="Toggle Play">
-                  <svg id="playIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                  <svg id="pauseIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                </button>
-                <button class="track-btn" id="webNextBtn" aria-label="Next Track">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
-                </button>
-              </div>
-
-              <!-- Track Selection Pills -->
-              <div class="track-selector-pills">
-                <button class="pill-song active">1. Nadhif - Penjaga Hati</button>
-                <button class="pill-song">2. Tulus - Hati-Hati di Jalan</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES SHOWCASE -->
-  <section class="features-section" id="fitur">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Fitur Unggulan</span>
-        <h2 class="section-title">Pengalaman Mendengar Musik Level Baru</h2>
-        <p class="section-desc">
-          Didesain secara khusus untuk para pencinta musik sejati yang mengutamakan kualitas, estetika, dan kebebasan memutar lagu.
+          Tanpa tampilan berlebihan. Setiap fitur dibangun untuk dipakai setiap hari di ponsel, laptop, hingga ruang keluarga.
         </p>
       </div>
 
       <div class="features-grid">
-        <!-- Feature 1 -->
-        <div class="feature-card">
-          <div class="feature-icon">🎵</div>
-          <h3 class="feature-title">Durasi Penuh (Bebas Potongan 30s)</h3>
-          <p class="feature-desc">
-            Semua lagu dan album utuh berdurasi panjang diputar penuh sampai selesai dari detik pertama hingga akhir tanpa terpotong di detik ke-30.
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <h3>Mode Musik &amp; Mode Video</h3>
+          <p>Pilih gaya utama saat pertama masuk dan pindah kapan saja antara pemutar audio lengkap atau tampilan khusus MUSENIX Watch.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Layar Penuh Otomatis di TV</h3>
+          <p>Saat dibuka dari Android TV atau Smart TV, video langsung berjalan layar penuh dan terhubung dengan tombol suara pada remote.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          </div>
+          <h3>Unduh Video Offline &amp; Autoplay</h3>
+          <p>Unduh video MP4 untuk ditonton offline sekaligus masuk ke Galeri Movies/MUSENIX, lengkap dengan putar otomatis, PiP melayang, dan SponsorBlock.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <h3>Kenali Lagu Nyata &amp; Cari Suara</h3>
+          <p>Tangkap audio sekitar atau nyanyikan sepenggal lirik untuk mengenali judul lagu secara langsung, serta cari lagu cepat lewat mic dan remote TV.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Pasangan Musik Terdekat (GPS)</h3>
+          <p>Temukan pendengar musik terdekat berdasarkan radius jarak GPS, saling lihat profil dan ikuti, lalu mulai percakapan DM 1-on-1 secara langsung.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <h3>Notifikasi Channel &amp; Widget</h3>
+          <p>Terima notifikasi upload video baru channel langganan meski aplikasi ditutup, ditambah Widget Layar Utama Android dan iOS Floating Capsule Nav.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE AUDIO DEMO -->
+  <section class="section" id="player-demo">
+    <div class="container">
+      <div class="demo-box">
+        <div>
+          <span class="section-kicker">Uji Suara Langsung</span>
+          <h2 class="section-title">Coba pemutaran audio sebelum mengunduh.</h2>
+          <p class="section-desc">
+            Putar langsung dua sampel audio dari browser Anda untuk merasakan kejernihan suara pemutar MUSENIX Musical.
           </p>
+
+          <div class="demo-track-pills">
+            <button type="button" class="pill-song active">Penjaga Hati &mdash; Nadhif Basalamah</button>
+            <button type="button" class="pill-song">Hati-Hati di Jalan &mdash; Tulus</button>
+          </div>
         </div>
 
-        <!-- Feature 2 -->
-        <div class="feature-card">
-          <div class="feature-icon">🎚️</div>
-          <h3 class="feature-title">Studio Equalizer & Proteksi</h3>
-          <p class="feature-desc">
-            Sesuaikan karakter bass, treble, dan vokal dengan equalizer grafis 5-band, serta fitur otomatis Hearing Protection untuk menjaga kesehatan telinga Anda.
-          </p>
-        </div>
+        <div class="demo-player-card">
+          <div class="demo-player-top">
+            <div class="demo-player-identity">
+              <img src="/images/logo.png" alt="Cover Lagu">
+              <div>
+                <h4 id="webTrackTitle">Penjaga Hati</h4>
+                <p id="webTrackArtist">Nadhif Basalamah</p>
+              </div>
+            </div>
+            <div class="eq-wave" id="equalizerWave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
 
-        <!-- Feature 3 -->
-        <div class="feature-card">
-          <div class="feature-icon">⚡</div>
-          <h3 class="feature-title">Pencarian Cerdas Universal</h3>
-          <p class="feature-desc">
-            Temukan jutaan lagu, artis, dan album internasional maupun lokal dalam hitungan detik dengan pencarian cerdas InnerTube.
-          </p>
-        </div>
+          <div class="demo-seek-row">
+            <span id="webCurTime">0:00</span>
+            <input type="range" id="webSeekbar" min="0" max="100" value="0" aria-label="Posisi Audio">
+            <span id="webDurTime">0:00</span>
+          </div>
 
-        <!-- Feature 4 -->
-        <div class="feature-card">
-          <div class="feature-icon">📱</div>
-          <h3 class="feature-title">Floating Island Mini Player</h3>
-          <p class="feature-desc">
-            Widget pemutar mengambang yang elegan bergaya Dynamic Island, memungkinkan Anda mengontrol musik saat menjelajahi menu lain.
-          </p>
-        </div>
+          <div class="demo-controls-row">
+            <button type="button" class="demo-icon-btn" id="webPrevBtn" aria-label="Lagu Sebelumnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
 
-        <!-- Feature 5 -->
-        <div class="feature-card">
-          <div class="feature-icon">💬</div>
-          <h3 class="feature-title">Live Customer Service 24/7</h3>
-          <p class="feature-desc">
-            Dapatkan bantuan langsung melalui fitur Live CS terintegrasi. Obrolan Anda langsung terhubung ke dashboard Admin secara realtime.
-          </p>
-        </div>
+            <button type="button" class="demo-play-btn" id="webPlayBtn" aria-label="Putar atau Jeda">
+              <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
 
-        <!-- Feature 6 -->
-        <div class="feature-card">
-          <div class="feature-icon">🌙</div>
-          <h3 class="feature-title">Desain Dark Neon Modern</h3>
-          <p class="feature-desc">
-            Tampilan gelap futuristik dengan aksen ungu-magenta yang mewah, hemat daya baterai pada layar OLED, serta nyaman untuk mata Anda.
-          </p>
+            <button type="button" class="demo-icon-btn" id="webNextBtn" aria-label="Lagu Selanjutnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- COMPARISON SPECIFICATION MATRIX -->
-  <section class="comparison-section" id="spesifikasi">
+  <!-- DOWNLOAD CENTER -->
+  <section class="section" id="download">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Perbandingan Spesifikasi</span>
-        <h2 class="section-title">Fitur Android vs iOS vs Windows</h2>
+        <span class="section-kicker">Unduh Resmi</span>
+        <h2 class="section-title">Pilih paket sesuai perangkat Anda.</h2>
         <p class="section-desc">
-          Ketiga versi dirancang untuk memberikan kualitas audio master terbaik dengan optimalisasi khusus pada masing-masing sistem operasi.
+          Seluruh berkas rilis ditandatangani resmi oleh MUSENIX Musical dan dapat dipasang langsung tanpa langganan berbayar.
         </p>
       </div>
 
-      <div class="table-scroll-hint">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8L22 12L18 16"/><path d="M6 8L2 12L6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-        <span>Geser tabel ke samping untuk melihat perbandingan lengkap</span>
+      <div class="download-category-tabs" role="tablist">
+        <button type="button" class="cat-tab-btn active" data-tab="tab-android" id="tabBtnAndroid">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.414 13.8533 8.086 12 8.086s-3.5902.328-5.1368.8637L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+          <div>
+            <span class="tab-btn-platform">Android &amp; TV</span>
+            <span class="tab-btn-sub">APK Langsung</span>
+          </div>
+        </button>
+
+        <button type="button" class="cat-tab-btn" data-tab="tab-ios" id="tabBtnIos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2.02.6-2.67 1.34-.56.63-.98 1.67-.85 2.7.99.08 2.01-.46 2.6-1.17z"/></svg>
+          <div>
+            <span class="tab-btn-platform">Apple iOS</span>
+            <span class="tab-btn-sub">iPhone &amp; iPad</span>
+          </div>
+        </button>
+
+        <button type="button" class="cat-tab-btn" data-tab="tab-windows" id="tabBtnWindows">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.902-1.799"/></svg>
+          <div>
+            <span class="tab-btn-platform">Windows</span>
+            <span class="tab-btn-sub">PC &amp; Laptop</span>
+          </div>
+        </button>
       </div>
 
-      <div class="spec-card">
-        <div class="table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th class="col-feature">
-                  <div class="th-content">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                    <span>Fitur & Spesifikasi</span>
-                  </div>
-                </th>
-                <th class="col-platform col-android">
-                  <div class="th-platform-header">
-                    <div class="platform-icon-tag android-tag">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.414 13.8533 8.086 12 8.086s-3.5902.328-5.1368.8637L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
-                      <span>Versi Android</span>
-                    </div>
-                    <small>APK Resmi Langsung</small>
-                  </div>
-                </th>
-                <th class="col-platform col-ios">
-                  <div class="th-platform-header">
-                    <div class="platform-icon-tag ios-tag">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2.02.6-2.67 1.34-.56.63-.98 1.67-.85 2.7.99.08 2.01-.46 2.6-1.17z"/></svg>
-                      <span>Versi iOS</span>
-                    </div>
-                    <small>iPhone & iPad</small>
-                  </div>
-                </th>
-                <th class="col-platform col-windows">
-                  <div class="th-platform-header">
-                    <div class="platform-icon-tag windows-tag">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.902-1.799"/></svg>
-                      <span>Versi Windows</span>
-                    </div>
-                    <small>PC & Laptop</small>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="col-feature">
-                  <strong>Kualitas Audio Master HD</strong>
-                  <span class="row-sub">Bitrate 320kbps & FLAC Lossless</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Didukung Penuh
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Didukung Penuh
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Didukung Penuh
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Durasi Penuh Tanpa Batas</strong>
-                  <span class="row-sub">Bebas potongan batas 30 detik</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Full Track 100%
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Full Track 100%
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Full Track 100%
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Lirik Berjalan Real-time</strong>
-                  <span class="row-sub">Auto-Scroll sinkron & Tap-to-Seek</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Tersedia Lengkap
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Tersedia Lengkap
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Tersedia Lengkap
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Mode Karaoke & Vocal Cut</strong>
-                  <span class="row-sub">Isolasi vokal & instrumental instan</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Hardware EQ Cut
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Hardware EQ Cut
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Hardware EQ Cut
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Import Playlist Spotify</strong>
-                  <span class="row-sub">Sinkronisasi daftar putar tanpa batas</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Instan ke Library
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Instan ke Library
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Instan ke Library
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Chat Komunitas & Reaksi</strong>
-                  <span class="row-sub">Ruang interaksi sosial antar pendengar</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Live Real-time
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Live Real-time
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Live Real-time
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Pemutaran Latar Belakang</strong>
-                  <span class="row-sub">Background Audio saat multitasking</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-android">
-                    Notifikasi & Lockscreen
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-ios">
-                    Control Center & Lockscreen
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-windows">
-                    System Tray & Background Task
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Widget Pemutar Melayang</strong>
-                  <span class="row-sub">Floating Island & Mini Player</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Tersedia Lengkap
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Tersedia Lengkap
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    Mini Player Desktop
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Metode Pemasangan</strong>
-                  <span class="row-sub">Cara instalasi ke perangkat</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-android">
-                    APK Langsung (Instan)
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-ios">
-                    Berkas .IPA & Profil
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-windows">
-                    Portable Standalone (.ZIP / .EXE)
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Sistem Operasi Minimum</strong>
-                  <span class="row-sub">Kompatibilitas perangkat</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-text-info">Android 7.0 (Nougat) +</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-text-info">iOS 14.0 (iPhone 6s +)</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-text-info">Windows 10 / 11 (64-Bit)</span>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Ukuran Berkas Instalasi</strong>
-                  <span class="row-sub">Kapasitas penyimpanan</span>
-                </td>
-                <td class="col-center">
-                  <strong class="tbl-size-tag">± 87.1 MB</strong>
-                </td>
-                <td class="col-center">
-                  <strong class="tbl-size-tag">± 15.8 MB</strong>
-                </td>
-                <td class="col-center">
-                  <strong class="tbl-size-tag" style="color: #00ADEF;">± 30.7 MB</strong>
-                </td>
-              </tr>
-              <tr>
-                <td class="col-feature">
-                  <strong>Bebas Iklan Audio Pengganggu</strong>
-                  <span class="row-sub">Mendengarkan tanpa interupsi</span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    100% Bebas Iklan
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    100% Bebas Iklan
-                  </span>
-                </td>
-                <td class="col-center">
-                  <span class="tbl-pill pill-green">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                    100% Bebas Iklan
-                  </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- ANDROID TAB -->
+      <div class="cat-tab-content active" id="tab-android">
+        <div class="category-card">
+          <div class="card-grid">
+            <div>
+              <span class="platform-label">Android Package &middot; v2.0.0 &middot; ARM64-v8a</span>
+              <h3 class="card-title">MUSENIX Musical v2.0.0 untuk Android &amp; TV</h3>
+              <p class="card-desc">
+                Rilis terbaru lengkap dengan navigasi kapsul iOS, Mode Musik &amp; Mode Video HD, unduh video offline ke Galeri, Kenali Lagu nyata, Pasangan Musik Terdekat (GPS + DM), Widget Layar Utama, dan notifikasi channel latar belakang.
+              </p>
+
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span>Versi</span>
+                  <strong>v2.0.0 (Latest Stable)</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Ukuran File</span>
+                  <strong id="apkFileSize">52.1 MB</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Sistem Operasi</span>
+                  <strong>Android 7.0 &ndash; 15+</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Tanda Tangan</span>
+                  <strong>APK Scheme v2 Verified</strong>
+                </div>
+              </div>
+
+              <div class="download-actions-row">
+                <a href="/downloads/MUSENIX-Musical.apk" download="MUSENIX Musical.apk" class="btn btn-accent btn-lg" id="btnDownloadAndroid">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Unduh MUSENIX Musical.apk
+                </a>
+                <span class="verified-note">Terverifikasi bebas malware &middot; Rilis Play Store menyusul</span>
+              </div>
+            </div>
+
+            <div class="install-guide-box">
+              <h4>Langkah Pemasangan Android</h4>
+              <ol class="guide-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <span>Unduh berkas <strong>MUSENIX Musical.apk</strong> menggunakan tombol di samping.</span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <span>Jika browser menampilkan peringatan standar APK eksternal, pilih <strong>Tetap Unduh</strong> lalu buka berkasnya.</span>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span>Izinkan opsi <strong>Pasang aplikasi tidak dikenal</strong> bila diminta, lalu tekan <strong>Instal</strong>.</span>
+                </li>
+                <li>
+                  <span class="step-num">4</span>
+                  <span>Login pertama kali, lalu pilih <strong>Mode Musik</strong> atau <strong>Mode Video</strong> sesuai kebutuhan Anda.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IOS TAB -->
+      <div class="cat-tab-content" id="tab-ios">
+        <div class="category-card">
+          <div class="card-grid">
+            <div>
+              <span class="platform-label">Apple iOS &middot; iPhone &amp; iPad</span>
+              <h3 class="card-title">MUSENIX Musical untuk iOS</h3>
+              <p class="card-desc">
+                Tersedia dalam dua pilihan pemasangan untuk perangkat Apple: berkas IPA untuk sideload (AltStore, Sideloadly, TrollStore) atau profil WebClip resmi langsung dari Safari.
+              </p>
+
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span>Versi</span>
+                  <strong>v1.0.0</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Ukuran IPA</span>
+                  <strong>15.7 MB</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Kompatibilitas</span>
+                  <strong>iOS 14.0+ / iPadOS</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Metode</span>
+                  <strong>.IPA &amp; .mobileconfig</strong>
+                </div>
+              </div>
+
+              <div class="download-actions-row">
+                <a href="/downloads/MusenixMusical-1.0.0.ipa" download="MusenixMusical-1.0.0.ipa" class="btn btn-primary btn-lg">
+                  Unduh File .IPA
+                </a>
+                <a href="/downloads/musenix-musical.mobileconfig" download="musenix-musical.mobileconfig" class="btn btn-outline btn-lg">
+                  Pasang Profil WebClip
+                </a>
+              </div>
+            </div>
+
+            <div class="install-guide-box">
+              <h4>Langkah Pemasangan iOS</h4>
+              <ol class="guide-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <span>Untuk pemasangan cepat di Safari, unduh <strong>musenix-musical.mobileconfig</strong>.</span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <span>Buka <strong>Pengaturan &gt; Profil Diunduh</strong> di iPhone/iPad, lalu ketuk <strong>Pasang</strong>.</span>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span>Untuk pemasangan native penuh, gunakan berkas <strong>MusenixMusical-1.0.0.ipa</strong> lewat AltStore, Sideloadly, atau Scarlet.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOWS TAB -->
+      <div class="cat-tab-content" id="tab-windows">
+        <div class="category-card">
+          <div class="card-grid">
+            <div>
+              <span class="platform-label">Windows Desktop &middot; 64-Bit</span>
+              <h3 class="card-title">MUSENIX Musical untuk Windows</h3>
+              <p class="card-desc">
+                Nikmati antarmuka layar lebar dengan navigasi samping (Navigation Rail), pemutar video terpusat, dan kendali keyboard di PC atau laptop Windows 10/11.
+              </p>
+
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span>Versi</span>
+                  <strong>v1.0.0</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Ukuran Paket</span>
+                  <strong>30.7 MB</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Sistem Operasi</span>
+                  <strong>Windows 10 / 11 (x64)</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Format</span>
+                  <strong>ZIP Portable &amp; EXE</strong>
+                </div>
+              </div>
+
+              <div class="download-actions-row">
+                <a href="/downloads/MusenixMusical-1.0.0-windows.zip" download="MusenixMusical-1.0.0-windows.zip" class="btn btn-primary btn-lg">
+                  Unduh Paket Windows (.ZIP)
+                </a>
+                <a href="/downloads/MusenixMusical.exe" download="MusenixMusical.exe" class="btn btn-outline btn-lg">
+                  Launcher (.EXE)
+                </a>
+              </div>
+            </div>
+
+            <div class="install-guide-box">
+              <h4>Langkah Menjalankan di Windows</h4>
+              <ol class="guide-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <span>Unduh <strong>MusenixMusical-1.0.0-windows.zip</strong> lalu ekstrak ke folder pilihan Anda.</span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <span>Jalankan <strong>MusenixMusical.exe</strong>. Jika Windows SmartScreen muncul, klik <strong>More info &gt; Run anyway</strong>.</span>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span>Login dengan akun MUSENIX Anda untuk menyinkronkan playlist dan preferensi.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ SECTION -->
-  <section class="faq-section" id="faq">
+  <!-- SPECS TABLE -->
+  <section class="section" id="spesifikasi">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Pusat Informasi</span>
-        <h2 class="section-title">Pertanyaan Sering Diajukan</h2>
-        <p class="section-desc">
-          Semua hal penting mengenai pemasangan, legalitas, keamanan berkas, dan penggunaan aplikasi MUSENIX Musical.
-        </p>
+        <span class="section-kicker">Spesifikasi Teknis</span>
+        <h2 class="section-title">Kesesuaian fitur di setiap perangkat.</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Fitur</th>
+              <th>Android &amp; TV</th>
+              <th>Apple iOS</th>
+              <th>Windows PC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mode Musik &amp; Mode Video (MUSENIX Watch)</td>
+              <td>Tersedia penuh</td>
+              <td>Tersedia penuh</td>
+              <td>Tersedia penuh</td>
+            </tr>
+            <tr>
+              <td>Autoplay Video Selanjutnya &amp; SponsorBlock</td>
+              <td>Aktif otomatis</td>
+              <td>Aktif otomatis</td>
+              <td>Aktif otomatis</td>
+            </tr>
+            <tr>
+              <td>Layar Penuh Otomatis + Remote Suara TV</td>
+              <td>Didukung native</td>
+              <td>Layar penuh manual</td>
+              <td>Layar penuh manual</td>
+            </tr>
+            <tr>
+              <td>Notifikasi Video Baru Channel (Latar Belakang)</td>
+              <td>Aktif persisten (OS Job)</td>
+              <td>Saat aplikasi dibuka</td>
+              <td>Saat aplikasi dibuka</td>
+            </tr>
+            <tr>
+              <td>Pencarian Lagu dengan Mikrofon</td>
+              <td>Native Speech + Fallback</td>
+              <td>Didukung</td>
+              <td>Pencarian teks cepat</td>
+            </tr>
+            <tr>
+              <td>Audio Latar Belakang &amp; Equalizer</td>
+              <td>Native AudioService + EQ</td>
+              <td>Background Audio</td>
+              <td>Desktop Playback</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Pertanyaan Umum</span>
+        <h2 class="section-title">Hal yang sering ditanyakan.</h2>
       </div>
 
       <div class="faq-list">
-        <!-- FAQ 01 -->
         <div class="faq-item active">
           <button class="faq-question" type="button" aria-expanded="true">
             <span class="faq-q-number">01</span>
-            <span class="faq-q-text">Kapan aplikasi MUSENIX Musical tersedia di Google Play Store?</span>
-            <span class="faq-icon-circle">
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
+            <span class="faq-q-text">Apakah MUSENIX Musical gratis digunakan?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-answer-wrapper">
             <div class="faq-answer">
-              <p>Aplikasi MUSENIX Musical saat ini berstatus <strong>Coming Soon</strong> dan sedang dalam proses audit peninjauan resmi di <strong>Google Play Console</strong>. Selama masa verifikasi berlangsung, Anda dapat langsung mengunduh dan memasang berkas APK resmi (<code>MusenixMusical-1.0.0.apk</code>) melalui website ini dengan jaminan 100% aman, bersih, dan bebas malware.</p>
+              <p>Ya, gratis. Pemutaran musik durasi penuh, Mode Video HD, lirik sinkron, equalizer, dan fitur Diamond dapat dibuka melalui penyelesaian misi harian tanpa perlu top-up atau kartu kredit.</p>
             </div>
           </div>
         </div>
 
-        <!-- FAQ 02 -->
         <div class="faq-item">
           <button class="faq-question" type="button" aria-expanded="false">
             <span class="faq-q-number">02</span>
-            <span class="faq-q-text">Apakah aplikasi MUSENIX Musical ini 100% gratis tanpa biaya langganan?</span>
-            <span class="faq-icon-circle">
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
+            <span class="faq-q-text">Bagaimana cara berpindah antara Mode Musik dan Mode Video?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-answer-wrapper">
             <div class="faq-answer">
-              <p><strong>Ya, 100% Gratis!</strong> Seluruh fitur premium seperti streaming audio kualitas HD (320kbps / FLAC), pemutaran durasi penuh tanpa batas 30 detik, mode karaoke instrumental, dan lirik sinkron otomatis dapat Anda nikmati tanpa kartu kredit maupun biaya berlangganan bulanan.</p>
+              <p>Saat pertama kali masuk setelah login, aplikasi menampilkan pilihan Mode Musik atau Mode Video. Setelah itu Anda tetap dapat berpindah kapan saja melalui <strong>Profil &gt; Pengaturan &gt; Mode Nonton Video</strong>, atau langsung mengetuk tombol <strong>Mode Musik</strong> di bagian atas beranda MUSENIX Watch.</p>
             </div>
           </div>
         </div>
 
-        <!-- FAQ 03 -->
         <div class="faq-item">
           <button class="faq-question" type="button" aria-expanded="false">
             <span class="faq-q-number">03</span>
-            <span class="faq-q-text">Mengapa muncul peringatan "File mungkin berbahaya" saat download di Android?</span>
-            <span class="faq-icon-circle">
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
+            <span class="faq-q-text">Mengapa muncul peringatan saat mengunduh APK di Android?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-answer-wrapper">
             <div class="faq-answer">
-              <p>Ini merupakan <em>peringatan keamanan bawaan standar sistem Android</em> untuk setiap file instalasi APK yang diunduh langsung via browser di luar Play Store. Berkas <code>MusenixMusical-1.0.0.apk</code> kami telah ditandatangani dengan sertifikat rilis resmi dan terverifikasi bebas dari virus. Anda cukup menekan tombol <strong>"Tetap Download"</strong> lalu lanjutkan instalasi.</p>
+              <p>Itu adalah pesan standar sistem Android untuk setiap berkas APK yang diunduh langsung dari browser di luar Play Store. Berkas <code>MUSENIX Musical.apk</code> ditandatangani dengan sertifikat rilis resmi. Cukup pilih <strong>Tetap Unduh</strong> lalu instal seperti biasa.</p>
             </div>
           </div>
         </div>
 
-        <!-- FAQ 04 -->
         <div class="faq-item">
           <button class="faq-question" type="button" aria-expanded="false">
             <span class="faq-q-number">04</span>
-            <span class="faq-q-text">Bagaimana cara memasang aplikasi MUSENIX Musical di iPhone atau iPad (iOS)?</span>
-            <span class="faq-icon-circle">
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
+            <span class="faq-q-text">Apakah notifikasi upload channel tetap masuk saat aplikasi ditutup?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-answer-wrapper">
             <div class="faq-answer">
-              <p>Tersedia dua metode instalasi mudah untuk perangkat Apple:</p>
-              <ul style="margin: 8px 0 0 18px; line-height: 1.8;">
-                <li><strong>Sideload Berkas .IPA:</strong> Unduh berkas <code>MusenixMusical-1.0.0.ipa</code>, lalu pasang menggunakan aplikasi penandatangan sideload seperti <em>Scarlet</em>, <em>Sideloadly</em> (PC/Mac), <em>AltStore</em>, atau <em>TrollStore</em>.</li>
-                <li><strong>Profil WebClip iOS:</strong> Unduh profil <code>musenix-musical.mobileconfig</code> lalu pasang langsung melalui menu Pengaturan iPhone Anda untuk akses instan satu ketukan di Home Screen.</li>
-              </ul>
+              <p>Ya. Saat Anda menekan tombol <strong>Langganan</strong> pada channel di Mode Video, MUSENIX Musical mengaktifkan layanan latar belakang Android yang memantau upload baru secara berkala dan langsung memunculkan notifikasi sistem begitu video baru tersedia.</p>
             </div>
           </div>
         </div>
 
-        <!-- FAQ 05 -->
         <div class="faq-item">
           <button class="faq-question" type="button" aria-expanded="false">
             <span class="faq-q-number">05</span>
-            <span class="faq-q-text">Apakah aplikasi bisa memutar musik di latar belakang saat layar HP mati?</span>
-            <span class="faq-icon-circle">
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
+            <span class="faq-q-text">Bagaimana cara memperbarui aplikasi ke versi baru?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="faq-answer-wrapper">
             <div class="faq-answer">
-              <p><strong>Tentu saja!</strong> MUSENIX Musical dilengkapi dengan <em>Native Background Audio Service</em>. Musik akan tetap berputar lancar saat Anda mengunci layar HP, membuka aplikasi media sosial lain, atau bermain game. Navigasi lagu (Play, Pause, Next, Previous) dapat diakses langsung dari bilah notifikasi atau Control Center iOS.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- FAQ 06 -->
-        <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span class="faq-q-number">06</span>
-            <span class="faq-q-text">Bagaimana cara mengimpor playlist favorit saya dari Spotify?</span>
-            <span class="faq-icon-circle">
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer-wrapper">
-            <div class="faq-answer">
-              <p>Buka aplikasi Spotify Anda, salin (copy) tautan playlist favorit Anda, lalu buka MUSENIX Musical dan tempelkan ke menu <strong>"Import Playlist"</strong>. Sistem cerdas kami akan otomatis memetakan seluruh lagu ke library Anda dengan audio master durasi penuh.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- FAQ 07 -->
-        <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span class="faq-q-number">07</span>
-            <span class="faq-q-text">Bagaimana cara memperbarui (update) aplikasi jika ada versi baru?</span>
-            <span class="faq-icon-circle">
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </button>
-          <div class="faq-answer-wrapper">
-            <div class="faq-answer">
-              <p>Cukup kunjungi kembali website ini dan unduh file APK versi terbaru. Pasang langsung file APK tersebut di atas aplikasi lama tanpa perlu menghapusnya (uninstall). Seluruh data lagu favorit, playlist, dan riwayat dengar Anda akan tetap tersimpan aman.</p>
+              <p>Unduh berkas APK terbaru dari halaman ini lalu instal langsung menimpa versi sebelumnya tanpa uninstall. Daftar favorit, playlist, langganan channel, dan saldo Diamond Anda tetap tersimpan.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- FAQ Extra Support CTA Box -->
       <div class="faq-support-box">
-        <div class="faq-support-content">
-          <div class="faq-support-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <div class="faq-support-text">
-            <h4>Masih Memiliki Pertanyaan Lain?</h4>
-            <p>Tim pengembang dan komunitas MUSENIX siap membantu kendala instalasi atau pertanyaan Anda.</p>
-          </div>
+        <div>
+          <h4>Butuh panduan instalasi lebih lanjut?</h4>
+          <p>Lihat panduan lengkap pemasangan Android, iOS, Windows, dan bantuan teknis.</p>
         </div>
-        <button class="btn btn-secondary" onclick="openModal('helpModal')" style="white-space: nowrap;">
-          Hubungi Pusat Bantuan
+        <button type="button" class="btn btn-outline" onclick="openModal('helpModal')">
+          Buka Pusat Bantuan
         </button>
       </div>
     </div>
@@ -1194,153 +699,115 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#" class="brand-logo">
-            <img src="/images/logo.png" alt="MUSENIX Logo">
+            <img src="/images/logo.png" alt="MUSENIX Musical">
             <span class="brand-text">MUSENIX Musical</span>
           </a>
           <p>
-            Platform streaming musik generasi terbaru dengan kualitas audio master, antarmuka dark neon futuristik, dan kebebasan mendengarkan tanpa batas.
+            Aplikasi musik dan video musik lintas perangkat dengan audio jernih, tampilan rapi, dan kendali penuh untuk ponsel, laptop, serta Android TV.
           </p>
         </div>
 
         <div class="footer-col">
-          <h5>Unduh Aplikasi</h5>
+          <h5>Unduhan</h5>
           <ul>
-            <li><a href="/downloads/MusenixMusical-1.0.0.apk" download="MusenixMusical-1.0.0.apk">Versi Android (APK Resmi)</a></li>
-            <li><a href="#download" onclick="selectTab('tab-ios')">Versi iOS (iPhone & iPad)</a></li>
-            <li><a href="#download" onclick="selectTab('tab-windows')">Versi Windows (PC & Laptop)</a></li>
-            <li><a href="#spesifikasi">Spesifikasi Perangkat</a></li>
-            <li><a href="#faq">Panduan Instalasi</a></li>
+            <li><a href="/downloads/MUSENIX-Musical.apk" download="MUSENIX Musical.apk">Android &amp; TV (APK v2.0.0)</a></li>
+            <li><a href="#download" onclick="selectTab('tab-ios')">iPhone &amp; iPad (iOS)</a></li>
+            <li><a href="#download" onclick="selectTab('tab-windows')">Windows (PC &amp; Laptop)</a></li>
+            <li><a href="#spesifikasi">Spesifikasi Platform</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Dukungan & Komunitas</h5>
+          <h5>Informasi</h5>
           <ul>
             <li><a href="javascript:void(0)" onclick="openModal('helpModal')">Pusat Bantuan</a></li>
-            <li><a href="javascript:void(0)" onclick="goToPlayerDemo()">Coba Player Demo</a></li>
-            <li><a href="/images/musenix-poster.png" download="MUSENIX-Story-Poster.png" target="_blank" style="color: #c084fc; font-weight: 600;">📸 Poster Promosi (IG Story)</a></li>
+            <li><a href="/images/musenix-poster.png" download="MUSENIX-Story-Poster.png" target="_blank">Poster Promosi</a></li>
             <li><a href="javascript:void(0)" onclick="openModal('privacyModal')">Kebijakan Privasi</a></li>
-            <li><a href="javascript:void(0)" onclick="openModal('termsModal')">Syarat & Ketentuan</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('termsModal')">Syarat &amp; Ketentuan</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-bottom" style="justify-content: center; text-align: center;">
-        <span>© 2026 MUSENIX Musical - All right reserved.</span>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MUSENIX Musical. Seluruh hak cipta dilindungi.</span>
+        <span class="footer-creator">Created by: MUSENIX ミュージカル</span>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL 1: PUSAT BANTUAN -->
+  <!-- MODAL: PUSAT BANTUAN -->
   <div id="helpModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'helpModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3><span>🎧</span> Pusat Bantuan MUSENIX</h3>
-        <button class="modal-close" onclick="closeModal('helpModal')" aria-label="Tutup">&times;</button>
+        <h3>Pusat Bantuan MUSENIX</h3>
+        <button type="button" class="modal-close" onclick="closeModal('helpModal')" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
-        <h4>🤖 Panduan Instalasi Android (APK)</h4>
-        <p>1. Unduh berkas <strong>MusenixMusical-1.0.0.apk</strong> melalui tombol unduh Android.</p>
-        <p>2. Jika muncul peringatan sistem <em>"File mungkin berbahaya"</em>, pilih <strong>Tetap Download</strong> atau <strong>Buka</strong>. Hal ini wajar untuk file APK yang diinstal di luar Google Play Store.</p>
-        <p>3. Aktifkan izin <strong>"Pasang aplikasi tidak dikenal"</strong> pada browser Chrome atau File Manager Anda.</p>
-        <p>4. Buka aplikasi, login atau masuk langsung untuk mulai memutar lagu!</p>
+        <h4>Instalasi Android &amp; Android TV (APK)</h4>
+        <p>Unduh <strong>MUSENIX Musical.apk</strong>, pilih <em>Tetap Unduh</em> bila muncul konfirmasi browser, aktifkan izin pemasangan dari sumber tidak dikenal, lalu tekan Instal.</p>
 
-        <h4>🍏 Panduan Instalasi iOS (iPhone & iPad)</h4>
-        <p>1. Buka tautan di browser Safari, lalu unduh profil <strong>WebClip Profile (.mobileconfig)</strong>.</p>
-        <p>2. Buka <strong>Pengaturan iPhone &gt; Profil Diunduh &gt; Tekan Pasang</strong>.</p>
-        <p>3. Atau gunakan berkas <strong>MusenixMusical-1.0.0.ipa</strong> dengan aplikasi sideload tepercaya seperti AltStore, Sideloadly, atau Scarlet.</p>
+        <h4>Instalasi iOS (iPhone &amp; iPad)</h4>
+        <p>Gunakan Safari untuk mengunduh <strong>musenix-musical.mobileconfig</strong> lalu pasang melalui <em>Pengaturan &gt; Profil Diunduh</em>, atau gunakan berkas <strong>.IPA</strong> melalui AltStore / Sideloadly.</p>
 
-        <h4>🎤 Mode Karaoke & Lirik Berjalan</h4>
-        <p>• Ketuk ikon <strong>Mikrofon/Karaoke</strong> pada pemutar lagu penuh untuk menghilangkan vokal penyanyi dan hanya menyisakan instrumen musik.</p>
-        <p>• Buka tab <strong>Lirik</strong> untuk membaca lirik sinkron yang bergulir otomatis per detik. Ketuk baris lirik mana pun untuk melompat ke detik tersebut.</p>
+        <h4>Berpindah Mode Musik &amp; Mode Video</h4>
+        <p>Buka <strong>Profil &gt; Pengaturan &gt; Mode Nonton Video</strong> untuk mengaktifkan tampilan khusus MUSENIX Watch, atau ketuk tombol <strong>Mode Musik</strong> di bagian atas beranda video untuk kembali.</p>
 
-        <h4>💚 Cara Import Playlist Spotify</h4>
-        <p>• Buka tab <strong>Library</strong> di aplikasi MUSENIX Musical.</p>
-        <p>• Ketuk tombol <strong>Import dari Spotify</strong>, tempelkan URL playlist publik dari aplikasi Spotify Anda, lalu tekan <em>Import Playlist</em>.</p>
-        <p>• Seluruh lagu dalam playlist akan otomatis dicocokkan dan siap diputar di MUSENIX.</p>
-
-        <h4>📩 Hubungi Dukungan Pengembang</h4>
-        <p>Jika mengalami kendala teknis pemutaran atau ingin memberi saran fitur, Anda dapat menghubungi tim kami melalui ruang <strong>Chat Global</strong> di dalam aplikasi.</p>
+        <h4>Izin Mikrofon &amp; Notifikasi</h4>
+        <p>Aktifkan izin Mikrofon agar fitur cari lagu dengan suara dan remote voice TV berjalan, serta izin Notifikasi agar pengingat video baru dari channel langganan dapat diterima di latar belakang.</p>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline" style="padding: 8px 20px; font-size: 0.85rem;" onclick="closeModal('helpModal')">Tutup</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('helpModal')">Tutup</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: KEBIJAKAN PRIVASI -->
+  <!-- MODAL: KEBIJAKAN PRIVASI -->
   <div id="privacyModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'privacyModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3><span>🔒</span> Kebijakan Privasi MUSENIX</h3>
-        <button class="modal-close" onclick="closeModal('privacyModal')" aria-label="Tutup">&times;</button>
+        <h3>Kebijakan Privasi</h3>
+        <button type="button" class="modal-close" onclick="closeModal('privacyModal')" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="color: #a855f7; font-weight: 600; font-size: 0.85rem;">Terakhir diperbarui: 2026 • MUSENIX Musical Inc.</p>
+        <h4>1. Data yang Digunakan</h4>
+        <p>MUSENIX Musical hanya menyimpan informasi akun yang Anda daftarkan, daftar favorit, playlist, langganan channel, serta preferensi tampilan di perangkat Anda.</p>
 
-        <h4>1. Komitmen Privasi Kami</h4>
-        <p>MUSENIX Musical berkomitmen penuh menjaga kerahasiaan dan keamanan data pribadi Anda. Kami percaya bahwa menikmati musik harus didukung oleh rasa aman dan privasi tanpa kompromi.</p>
+        <h4>2. Akses Mikrofon &amp; Notifikasi</h4>
+        <p>Mikrofon hanya diaktifkan saat Anda menekan tombol pencarian suara atau tombol suara pada remote TV. Izin notifikasi digunakan untuk pemutar media dan pemberitahuan video baru dari channel yang Anda subscribe.</p>
 
-        <h4>2. Data yang Kami Kelola</h4>
-        <ul>
-          <li><strong>Data Akun:</strong> Alamat email dan nama tampilan yang Anda daftarkan melalui Google OAuth atau pendaftaran email. Kami tidak pernah melihat maupun menyimpan kata sandi akun Google Anda.</li>
-          <li><strong>Preferensi Musik:</strong> Riwayat lagu yang diputar, daftar lagu favorit, dan playlist buatan Anda untuk keperluan sinkronisasi antar perangkat.</li>
-          <li><strong>Data Teknis:</strong> Model perangkat, versi sistem operasi, dan log performa anonim untuk memastikan kestabilan streaming audio tanpa buffer.</li>
-        </ul>
-
-        <h4>3. Keamanan & Enkripsi Data</h4>
-        <p>Seluruh transmisi data antara aplikasi, website, dan server dilindungi dengan enkripsi SSL/TLS 256-bit standar industri perbankan serta infrastruktur keamanan Google Cloud & Firebase. Data Anda tidak pernah dijual atau diserahkan kepada pihak pengiklan pihak ketiga.</p>
-
-        <h4>4. Sumber Streaming & Hak Cipta</h4>
-        <p>MUSENIX Musical memutar konten melalui API terlisensi, katalog musisi independen, Creative Commons, serta integrasi pemutaran resmi Zyuuxyncool API dan YouTube Explode Dart. Kami menghormati hak cipta kreator dan pemilik karya musik.</p>
-
-        <h4>5. Kontrol & Penghapusan Data</h4>
-        <p>Anda memiliki hak penuh untuk mengunduh, memperbarui, atau meminta penghapusan akun serta seluruh data terkait kapan saja melalui menu <em>Pengaturan &gt; Kelola Akun</em> di dalam aplikasi.</p>
+        <h4>3. Keamanan Data</h4>
+        <p>Data tidak dijual atau dibagikan kepada pengiklan pihak ketiga. Anda dapat menghapus data lokal atau keluar dari akun kapan saja melalui menu Pengaturan.</p>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline" style="padding: 8px 20px; font-size: 0.85rem;" onclick="closeModal('privacyModal')">Tutup</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('privacyModal')">Tutup</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: SYARAT & KETENTUAN -->
+  <!-- MODAL: SYARAT & KETENTUAN -->
   <div id="termsModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'termsModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3><span>📜</span> Syarat & Ketentuan Layanan</h3>
-        <button class="modal-close" onclick="closeModal('termsModal')" aria-label="Tutup">&times;</button>
+        <h3>Syarat &amp; Ketentuan</h3>
+        <button type="button" class="modal-close" onclick="closeModal('termsModal')" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="color: #a855f7; font-weight: 600; font-size: 0.85rem;">Berlaku sejak: 2026 • MUSENIX Musical</p>
+        <h4>1. Penggunaan Pribadi</h4>
+        <p>Aplikasi MUSENIX Musical disediakan gratis untuk penggunaan hiburan pribadi dan non-komersial di perangkat Android, Android TV, iOS, maupun Windows.</p>
 
-        <h4>1. Penerimaan Ketentuan</h4>
-        <p>Dengan mengunduh, menginstal, atau menggunakan situs web dan aplikasi MUSENIX Musical (Android APK & iOS), Anda menyatakan telah membaca, memahami, dan menyetujui seluruh Syarat & Ketentuan ini.</p>
+        <h4>2. Etika Komunitas</h4>
+        <p>Pengguna dilarang melakukan spam, ujaran kebencian, atau penyalahgunaan fitur ruang obrolan di dalam aplikasi.</p>
 
-        <h4>2. Lisensi Penggunaan Pribadi</h4>
-        <p>Pengembang memberikan Anda lisensi non-eksklusif, tidak dapat dipindahtangankan, dan gratis untuk menggunakan aplikasi MUSENIX Musical semata-mata untuk keperluan hiburan pribadi dan non-komersial. Dilarang merekayasa balik (reverse engineer), menyalin kode sumber, atau mendistribusikan ulang aplikasi untuk tujuan komersial tanpa persetujuan tertulis.</p>
-
-        <h4>3. Aturan Komunitas & Chat Global</h4>
-        <p>Saat menggunakan fitur ruang obrolan (Chat Global), Anda setuju untuk:</p>
-        <ul>
-          <li>Tidak mengirim pesan yang mengandung ujaran kebencian, pelecehan, diskriminasi, atau materi terlarang.</li>
-          <li>Tidak melakukan spamming, promosi tautan mencurigakan, atau penggunaan bot pengirim pesan otomatis.</li>
-          <li>Menghormati hak sesama pengguna dan administrator sistem. Pelanggaran berat dapat mengakibatkan pembatasan akun secara permanen.</li>
-        </ul>
-
-        <h4>4. Pemeliharaan Sistem & Masa Tenggang</h4>
-        <p>Demi menjaga stabilitas dan pembaruan fitur, server dapat sewaktu-waktu memasuki masa pemeliharaan (Maintenance). Sistem menyediakan masa tenggang (*grace period*) dengan pemberitahuan running text sebelum obrolan ditutup sementara.</p>
-
-        <h4>5. Batasan Tanggung Jawab</h4>
-        <p>Layanan streaming MUSENIX Musical disediakan sebagaimana adanya (*as-is*). Kami berusaha menghadirkan uptime optimal dan kualitas suara jernih, namun kami tidak bertanggung jawab atas gangguan koneksi internet lokal atau pembatasan jaringan di luar kendali sistem kami.</p>
+        <h4>3. Pembaruan Layanan</h4>
+        <p>Fitur dan performa aplikasi diperbarui secara berkala. Layanan disediakan sebagaimana adanya sesuai ketersediaan jaringan pengguna.</p>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline" style="padding: 8px 20px; font-size: 0.85rem;" onclick="closeModal('termsModal')">Tutup</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('termsModal')">Tutup</button>
       </div>
     </div>
   </div>
 
-  <!-- Scripts -->
-  <script src="/js/main.js?v=2.0"></script>
+  <script src="/js/main.js?v=3.0"></script>
   <script>
     function openModal(modalId) {
       const modal = document.getElementById(modalId);
@@ -1364,12 +831,9 @@
       }
     }
 
-    // Keyboard ESC to close any open modal
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.open').forEach(m => {
-          m.classList.remove('open');
-        });
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
         document.body.style.overflow = '';
       }
     });
@@ -1378,12 +842,11 @@
       const demoSection = document.getElementById('player-demo');
       if (demoSection) {
         demoSection.scrollIntoView({ behavior: 'smooth' });
-        demoSection.classList.add('highlight-pulse');
-        setTimeout(() => {
-          demoSection.classList.remove('highlight-pulse');
-        }, 3000);
-
-        // Auto play audio demo if paused
+        const box = demoSection.querySelector('.demo-box');
+        if (box) {
+          box.classList.add('highlight-pulse');
+          setTimeout(() => box.classList.remove('highlight-pulse'), 2000);
+        }
         const playBtn = document.getElementById('webPlayBtn');
         const playIcon = document.getElementById('playIcon');
         if (playBtn && playIcon && playIcon.style.display !== 'none') {
@@ -1393,18 +856,13 @@
     }
 
     function selectTab(tabId) {
-      const tabBtns = document.querySelectorAll('.cat-tab-btn');
-      const tabContents = document.querySelectorAll('.cat-tab-content');
-      tabBtns.forEach(btn => {
-        if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
-        else btn.classList.remove('active');
+      document.querySelectorAll('.cat-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
       });
-      tabContents.forEach(c => {
-        if (c.id === tabId) c.classList.add('active');
-        else c.classList.remove('active');
+      document.querySelectorAll('.cat-tab-content').forEach((c) => {
+        c.classList.toggle('active', c.id === tabId);
       });
     }
   </script>
 </body>
 </html>
-

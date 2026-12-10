@@ -1,31 +1,42 @@
 {
   "appName": "MUSENIX Musical",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "releaseDate": "2026-12-11",
   "tagline": "Feel The Music, Live The Moment.",
+  "creator": "MUSENIX ミュージカル",
+  "highlights": [
+    "Mode Musik & Mode Video (MUSENIX Watch HD) dengan Autoplay Selanjutnya & SponsorBlock",
+    "Unduh Video Offline (MP4) + simpan otomatis ke Galeri Movies/MUSENIX",
+    "Kenali Lagu nyata via mikrofon & database lirik LRCLIB",
+    "Pasangan Musik Terdekat (GPS), saling ikuti profil & Chat DM 1-on-1",
+    "iOS Floating Capsule Navigation, Floating Island Mini Player, Mode PiP & Widget Android",
+    "Notifikasi upload video baru channel langganan di latar belakang"
+  ],
   "platform": {
     "android": {
       "available": true,
-      "downloadUrl": "/download/android",
-      "fileSize": "87.1 MB",
-      "fileSizeBytes": 91320295,
-      "lastUpdated": "2026-11-13T01:30:00.000Z",
+      "downloadUrl": "/downloads/MUSENIX-Musical.apk",
+      "fileName": "MUSENIX Musical.apk",
+      "fileSize": "52.1 MB",
+      "fileSizeBytes": 54624848,
+      "lastUpdated": "2026-12-11T03:46:00.000Z",
       "minSdk": "Android 7.0 (Nougat) +"
     },
     "ios": {
       "available": true,
-      "downloadUrl": "/download/ios",
-      "profileUrl": "/download/ios-profile",
-      "fileSize": "15.8 MB",
-      "fileSizeBytes": 15758667,
-      "lastUpdated": "2026-11-13T01:30:00.000Z",
+      "downloadUrl": "/downloads/MusenixMusical-1.0.0.ipa",
+      "profileUrl": "/downloads/musenix-musical.mobileconfig",
+      "fileSize": "15.7 MB",
+      "fileSizeBytes": 16411757,
+      "lastUpdated": "2026-12-11T02:35:00.000Z",
       "minOs": "iOS 14.0 +"
     },
     "windows": {
       "available": true,
-      "downloadUrl": "/download/windows",
+      "downloadUrl": "/downloads/MusenixMusical-1.0.0-windows.zip",
       "fileSize": "30.7 MB",
-      "fileSizeBytes": 30736139,
-      "lastUpdated": "2026-11-13T01:30:00.000Z",
+      "fileSizeBytes": 30724132,
+      "lastUpdated": "2026-12-11T02:35:00.000Z",
       "minOs": "Windows 10 / 11 (64-Bit)"
     }
   },

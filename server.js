@@ -37,6 +37,12 @@ const MIME_TYPES = {
 
 // Find APK file path (check public/downloads or flutter build output)
 function getApkFilePath() {
+  const canonicalApk = path.join(PUBLIC_DIR, 'downloads', 'MUSENIX-Musical.apk');
+  if (fs.existsSync(canonicalApk)) return canonicalApk;
+
+  const v2Apk = path.join(PUBLIC_DIR, 'downloads', 'MusenixMusical-2.0.0.apk');
+  if (fs.existsSync(v2Apk)) return v2Apk;
+
   const namedApk = path.join(PUBLIC_DIR, 'downloads', 'MusenixMusical-1.0.0.apk');
   if (fs.existsSync(namedApk)) return namedApk;
 
@@ -86,8 +92,8 @@ const server = http.createServer((req, res) => {
   const route = safePath.toLowerCase().replace(/\/+$/, '') || '/';
 
   // ROUTE: Direct Android APK Download (Redirect to canonical named file)
-  if (route === '/download/android' || route === '/download/apk') {
-    res.writeHead(302, { 'Location': '/downloads/MusenixMusical-1.0.0.apk' });
+  if (route === '/download/android' || route === '/download/apk' || route === '/downloads/musenixmusical-1.0.0.apk' || route === '/downloads/musenixmusical-2.0.0.apk') {
+    res.writeHead(302, { 'Location': '/downloads/MUSENIX-Musical.apk' });
     res.end();
     return;
   }
@@ -137,13 +143,15 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       appName: 'MUSENIX Musical',
-      version: '1.0.0',
+      version: '2.0.0',
       tagline: 'Feel The Music, Live The Moment.',
+      creator: 'MUSENIX ミュージカル',
       platform: {
         android: {
           available: apkExists,
           downloadUrl: '/download/android',
-          fileSize: apkStat ? (apkStat.size / 1000000).toFixed(1) + ' MB' : '91.1 MB',
+          fileName: 'MUSENIX Musical.apk',
+          fileSize: apkStat ? (apkStat.size / 1048576).toFixed(1) + ' MB' : '47.1 MB',
           lastUpdated: apkStat ? apkStat.mtime.toISOString() : new Date().toISOString(),
           minSdk: 'Android 7.0 (Nougat) +'
         },
@@ -207,7 +215,7 @@ const server = http.createServer((req, res) => {
 
   // Support Range requests for media (audio preview)
   if (ext === '.apk') {
-    res.setHeader('Content-Disposition', 'attachment; filename="MusenixMusical-1.0.0.apk"');
+    res.setHeader('Content-Disposition', 'attachment; filename="MUSENIX Musical.apk"');
     res.setHeader('Cache-Control', 'no-cache');
   } else if (ext === '.ipa') {
     res.setHeader('Content-Disposition', 'attachment; filename="MusenixMusical-1.0.0.ipa"');

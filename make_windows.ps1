@@ -58,7 +58,7 @@ Panduan Menjalankan:
 
 Fitur Unggulan:
 - Kualitas Audio Master HD 320kbps & FLAC Lossless
-- Lirik Berjalan Sinkron Realtime (Spotify-grade)
+- Lirik Berjalan Sinkron Realtime (Ultra-Sync)
 - Mode Karaoke Sing-Along (Vokal Diredam)
 - Equalizer Pro & Bass Booster
 - Tanpa Iklan Audio Pengganggu
