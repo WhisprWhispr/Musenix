@@ -151,7 +151,7 @@ const server = http.createServer((req, res) => {
           available: apkExists,
           downloadUrl: '/download/android',
           fileName: 'MUSENIX Musical.apk',
-          fileSize: apkStat ? (apkStat.size / 1048576).toFixed(1) + ' MB' : '47.1 MB',
+          fileSize: apkStat ? (apkStat.size / 1000000).toFixed(1) + ' MB' : '70.4 MB',
           lastUpdated: apkStat ? apkStat.mtime.toISOString() : new Date().toISOString(),
           minSdk: 'Android 7.0 (Nougat) +'
         },
@@ -159,7 +159,7 @@ const server = http.createServer((req, res) => {
           available: ipaExists,
           downloadUrl: '/download/ios',
           profileUrl: '/download/ios-profile',
-          fileSize: ipaStat ? (ipaStat.size / 1000000).toFixed(1) + ' MB' : '15.8 MB',
+          fileSize: ipaStat ? (ipaStat.size / 1000000).toFixed(1) + ' MB' : '16.4 MB',
           lastUpdated: ipaStat ? ipaStat.mtime.toISOString() : new Date().toISOString(),
           minOs: 'iOS 14.0 +'
         },

@@ -254,21 +254,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 5. FETCH LIVE API INFO
-  fetch('/api/info')
+  // 5. FETCH LIVE API INFO (syncs Android, iOS & Windows sizes everywhere)
+  fetch('/api/info?t=' + Date.now(), { cache: 'no-store' })
     .then(res => res.json())
     .then(data => {
-      const apkSizeEl = document.getElementById('apkFileSize');
-      if (apkSizeEl && data.platform && data.platform.android) {
-        apkSizeEl.textContent = data.platform.android.fileSize;
+      if (data.platform && data.platform.android && data.platform.android.fileSize) {
+        document.querySelectorAll('[data-apk-size]').forEach(el => {
+          el.textContent = data.platform.android.fileSize;
+        });
       }
       const ipaSizeEl = document.getElementById('ipaFileSize');
-      if (ipaSizeEl && data.platform && data.platform.ios) {
+      if (ipaSizeEl && data.platform && data.platform.ios && data.platform.ios.fileSize) {
         ipaSizeEl.textContent = data.platform.ios.fileSize;
       }
       const winSizeEl = document.getElementById('winFileSize');
-      if (winSizeEl && data.platform && data.platform.windows) {
-        winSizeEl.textContent = data.platform.windows.fileSize + ' (.zip)';
+      if (winSizeEl && data.platform && data.platform.windows && data.platform.windows.fileSize) {
+        winSizeEl.textContent = data.platform.windows.fileSize;
       }
     })
     .catch(() => {});

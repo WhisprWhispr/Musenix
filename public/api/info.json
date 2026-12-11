@@ -19,16 +19,16 @@
       "available": true,
       "downloadUrl": "/downloads/MUSENIX-Musical.apk",
       "fileName": "MUSENIX Musical.apk",
-      "fileSize": "67.1 MB",
+      "fileSize": "70.4 MB",
       "fileSizeBytes": 70399189,
-      "lastUpdated": "2026-12-11T18:44:00.000Z",
+      "lastUpdated": "2026-12-11T20:42:00.000Z",
       "minSdk": "Android 7.0 (Nougat) +"
     },
     "ios": {
       "available": true,
       "downloadUrl": "/downloads/MusenixMusical-1.0.0.ipa",
       "profileUrl": "/downloads/musenix-musical.mobileconfig",
-      "fileSize": "15.7 MB",
+      "fileSize": "16.4 MB",
       "fileSizeBytes": 16411757,
       "lastUpdated": "2026-12-11T02:35:00.000Z",
       "minOs": "iOS 14.0 +"
@@ -37,7 +37,7 @@
       "available": true,
       "downloadUrl": "/downloads/MusenixMusical-1.0.0-windows.zip",
       "fileSize": "30.7 MB",
-      "fileSizeBytes": 30724132,
+      "fileSizeBytes": 30724129,
       "lastUpdated": "2026-12-11T02:35:00.000Z",
       "minOs": "Windows 10 / 11 (64-Bit)"
     }
