@@ -1,10 +1,11 @@
 {
   "appName": "MUSENIX Musical",
-  "version": "2.0.0",
+  "version": "2.4.0",
   "releaseDate": "2026-12-11",
   "tagline": "Feel The Music, Live The Moment.",
   "creator": "MUSENIX ミュージカル",
   "highlights": [
+    "Mode PiP Melayang anti-jeda (video tetap berjalan mulus saat keluar ke jendela mengapung)",
     "Mode Musik & Mode Video (MUSENIX Watch HD) dengan Autoplay Selanjutnya & SponsorBlock",
     "Unduh Video Offline (MP4) + simpan otomatis ke Galeri Movies/MUSENIX",
     "Kenali Lagu nyata via mikrofon & database lirik LRCLIB",
@@ -17,9 +18,9 @@
       "available": true,
       "downloadUrl": "/downloads/MUSENIX-Musical.apk",
       "fileName": "MUSENIX Musical.apk",
-      "fileSize": "52.1 MB",
-      "fileSizeBytes": 54624848,
-      "lastUpdated": "2026-12-11T04:05:00.000Z",
+      "fileSize": "52.2 MB",
+      "fileSizeBytes": 54704128,
+      "lastUpdated": "2026-12-11T08:26:00.000Z",
       "minSdk": "Android 7.0 (Nougat) +"
     },
     "ios": {
