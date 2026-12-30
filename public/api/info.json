@@ -1,6 +1,6 @@
 {
   "appName": "MUSENIX Musical",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "releaseDate": "2026-12-11",
   "tagline": "Feel The Music, Live The Moment.",
   "creator": "MUSENIX ミュージカル",
@@ -19,9 +19,9 @@
       "available": true,
       "downloadUrl": "/downloads/MUSENIX-Musical.apk",
       "fileName": "MUSENIX Musical.apk",
-      "fileSize": "198.9 MB",
-      "fileSizeBytes": 198858920,
-      "lastUpdated": "2026-12-31T00:55:00.000Z",
+      "fileSize": "195.8 MB",
+      "fileSizeBytes": 195802271,
+      "lastUpdated": "2026-12-31T01:40:00.000Z",
       "minSdk": "Android 7.0 (Nougat) +"
     },
     "ios": {

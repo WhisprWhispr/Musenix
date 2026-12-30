@@ -143,7 +143,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       appName: 'MUSENIX Musical',
-      version: '2.4.0',
+      version: '2.4.1',
       tagline: 'Feel The Music, Live The Moment.',
       creator: 'MUSENIX ミュージカル',
       platform: {
@@ -151,7 +151,7 @@ const server = http.createServer((req, res) => {
           available: apkExists,
           downloadUrl: '/download/android',
           fileName: 'MUSENIX Musical.apk',
-          fileSize: apkStat ? (apkStat.size / 1000000).toFixed(1) + ' MB' : '198.9 MB',
+          fileSize: apkStat ? (apkStat.size / 1000000).toFixed(1) + ' MB' : '195.8 MB',
           lastUpdated: apkStat ? apkStat.mtime.toISOString() : new Date().toISOString(),
           minSdk: 'Android 7.0 (Nougat) +'
         },
