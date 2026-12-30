@@ -5,23 +5,23 @@
   "tagline": "Feel The Music, Live The Moment.",
   "creator": "MUSENIX ミュージカル",
   "highlights": [
-    "Dukungan Universal Android TV & Google TV (ARMv7 32-bit + ARM64 64-bit, Leanback Launcher & Banner TV)",
-    "Mode PiP Melayang anti-jeda (video tetap berjalan mulus saat keluar ke jendela mengapung)",
-    "Mode Musik & Mode Video (MUSENIX Watch HD) dengan Autoplay Selanjutnya & SponsorBlock",
+    "83 Lagu Penuh Tertanam Siap Putar Offline Tanpa Internet (0 ms Anti-Delay)",
+    "Mesin Pemutar Instan + Smart Auto-Cache & Preload Lagu Berikutnya",
+    "Import Playlist & Album Spotify Publik ke Mode Musik",
+    "Dukungan Universal Android TV & Google TV (ARMv7 32-bit + ARM64 64-bit, Leanback Launcher & WiFi Cast TV)",
+    "Putar Video di Latar Belakang & Mode PiP Melayang anti-jeda",
     "Unduh Video Offline (MP4) + simpan otomatis ke Galeri Movies/MUSENIX",
     "Kenali Lagu nyata via mikrofon & database lirik LRCLIB",
-    "Pasangan Musik Terdekat (GPS), saling ikuti profil & Chat DM 1-on-1",
-    "iOS Floating Capsule Navigation, Floating Island Mini Player, Mode PiP & Widget Android",
-    "Notifikasi upload video baru channel langganan di latar belakang"
+    "Pasangan Musik Terdekat (GPS), saling ikuti profil & Chat DM 1-on-1"
   ],
   "platform": {
     "android": {
       "available": true,
       "downloadUrl": "/downloads/MUSENIX-Musical.apk",
       "fileName": "MUSENIX Musical.apk",
-      "fileSize": "70.6 MB",
-      "fileSizeBytes": 70628793,
-      "lastUpdated": "2026-12-11T21:03:00.000Z",
+      "fileSize": "210.1 MB",
+      "fileSizeBytes": 210073042,
+      "lastUpdated": "2026-12-30T23:45:00.000Z",
       "minSdk": "Android 7.0 (Nougat) +"
     },
     "ios": {
