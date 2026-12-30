@@ -151,7 +151,7 @@ const server = http.createServer((req, res) => {
           available: apkExists,
           downloadUrl: '/download/android',
           fileName: 'MUSENIX Musical.apk',
-          fileSize: apkStat ? (apkStat.size / 1000000).toFixed(1) + ' MB' : '210.1 MB',
+          fileSize: apkStat ? (apkStat.size / 1000000).toFixed(1) + ' MB' : '198.9 MB',
           lastUpdated: apkStat ? apkStat.mtime.toISOString() : new Date().toISOString(),
           minSdk: 'Android 7.0 (Nougat) +'
         },
