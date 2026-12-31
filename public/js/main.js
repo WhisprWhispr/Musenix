@@ -1,38 +1,53 @@
 /**
- * MUSENIX Musical - Client-side Interactive Controller
+ * MUSENIX Musical — Client Interactive Controller
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. DUAL CATEGORY TABS SWITCHER
+  // 1. STUDIO CONSOLE MODE SWITCHER (AUDIO / SMART TV)
+  const consoleModeBtns = document.querySelectorAll('.console-mode-btn');
+  const panelAudio = document.getElementById('consolePanelAudio');
+  const panelTv = document.getElementById('consolePanelTv');
+  const consoleStatusLabel = document.getElementById('consoleStatusLabel');
+
+  consoleModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-console');
+      consoleModeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      if (mode === 'tv') {
+        if (panelAudio) panelAudio.classList.remove('active');
+        if (panelTv) panelTv.classList.add('active');
+        if (consoleStatusLabel) consoleStatusLabel.textContent = 'Watch TV · 3-Kolom HD';
+      } else {
+        if (panelTv) panelTv.classList.remove('active');
+        if (panelAudio) panelAudio.classList.add('active');
+        if (consoleStatusLabel) {
+          consoleStatusLabel.textContent = audio && !audio.paused
+            ? 'Audio Deck · Memutar'
+            : 'Audio Deck · Siap';
+        }
+      }
+    });
+  });
+
+  // 2. DOWNLOAD PLATFORM TABS SWITCHER
   const tabButtons = document.querySelectorAll('.cat-tab-btn');
   const tabContents = document.querySelectorAll('.cat-tab-content');
 
   function switchTab(targetId) {
-    tabButtons.forEach(btn => {
-      if (btn.getAttribute('data-tab') === targetId) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
+    tabButtons.forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === targetId);
     });
-
-    tabContents.forEach(content => {
-      if (content.id === targetId) {
-        content.classList.add('active');
-      } else {
-        content.classList.remove('active');
-      }
+    tabContents.forEach((content) => {
+      content.classList.toggle('active', content.id === targetId);
     });
   }
 
-  tabButtons.forEach(btn => {
+  tabButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-tab');
-      switchTab(target);
+      switchTab(btn.getAttribute('data-tab'));
     });
   });
 
-  // Check URL hash on page load
   if (window.location.hash === '#download-ios') {
     switchTab('tab-ios');
     const el = document.getElementById('download');
@@ -43,19 +58,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   }
 
-  // 2. LIVE MUSIC PLAYER DEMO CONTROLLER
+  // 3. REAL WEB AUDIO PLAYER CONTROLLER
   const tracks = [
     {
       title: 'Penjaga Hati',
       artist: 'Nadhif Basalamah',
       src: '/audio/nadhif-penjaga-hati.m4a',
-      cover: '/images/logo.png',
     },
     {
       title: 'Hati-Hati di Jalan',
       artist: 'Tulus',
       src: '/audio/tulus-hati-hati-di-jalan.mp3',
-      cover: '/images/logo.png',
     }
   ];
 
@@ -67,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const playBtn = document.getElementById('webPlayBtn');
   const playIcon = document.getElementById('playIcon');
   const pauseIcon = document.getElementById('pauseIcon');
+  const playBtnText = document.getElementById('playBtnText');
   const waveEl = document.getElementById('equalizerWave');
   const seekbar = document.getElementById('webSeekbar');
   const curTimeEl = document.getElementById('webCurTime');
@@ -82,47 +96,46 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   }
 
+  function updatePlayState(isPlaying) {
+    if (isPlaying) {
+      if (playIcon) playIcon.style.display = 'none';
+      if (pauseIcon) pauseIcon.style.display = 'block';
+      if (playBtnText) playBtnText.textContent = 'Jeda';
+      if (waveEl) waveEl.classList.add('playing');
+      if (consoleStatusLabel && panelAudio && panelAudio.classList.contains('active')) {
+        consoleStatusLabel.textContent = 'Audio Deck · Memutar';
+      }
+    } else {
+      if (playIcon) playIcon.style.display = 'block';
+      if (pauseIcon) pauseIcon.style.display = 'none';
+      if (playBtnText) playBtnText.textContent = 'Putar Sampel';
+      if (waveEl) waveEl.classList.remove('playing');
+      if (consoleStatusLabel && panelAudio && panelAudio.classList.contains('active')) {
+        consoleStatusLabel.textContent = 'Audio Deck · Siap';
+      }
+    }
+  }
+
   function loadTrack(idx, autoPlay = true) {
     currentTrackIdx = idx;
     const t = tracks[idx];
     audio.src = t.src;
-    trackTitleEl.textContent = t.title;
-    trackArtistEl.textContent = t.artist;
+    if (trackTitleEl) trackTitleEl.textContent = t.title;
+    if (trackArtistEl) trackArtistEl.textContent = t.artist;
 
     pillSongs.forEach((p, i) => {
-      if (i === idx) p.classList.add('active');
-      else p.classList.remove('active');
+      p.classList.toggle('active', i === idx);
     });
 
     if (autoPlay) {
-      audio.play().then(() => {
-        updatePlayState(true);
-      }).catch(() => {
-        updatePlayState(false);
-      });
-    }
-  }
-
-  function updatePlayState(isPlaying) {
-    if (isPlaying) {
-      playIcon.style.display = 'none';
-      pauseIcon.style.display = 'block';
-      waveEl.classList.add('playing');
-    } else {
-      playIcon.style.display = 'block';
-      pauseIcon.style.display = 'none';
-      waveEl.classList.remove('playing');
+      audio.play().then(() => updatePlayState(true)).catch(() => updatePlayState(false));
     }
   }
 
   if (playBtn) {
     playBtn.addEventListener('click', () => {
       if (audio.paused) {
-        audio.play().then(() => {
-          updatePlayState(true);
-        }).catch(err => {
-          console.log('Play blocked or loading:', err);
-        });
+        audio.play().then(() => updatePlayState(true)).catch(() => updatePlayState(false));
       } else {
         audio.pause();
         updatePlayState(false);
@@ -132,21 +145,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   audio.addEventListener('timeupdate', () => {
     if (!isNaN(audio.duration) && audio.duration > 0) {
-      const progress = (audio.currentTime / audio.duration) * 100;
-      seekbar.value = progress;
-      curTimeEl.textContent = formatTime(audio.currentTime);
-      durTimeEl.textContent = formatTime(audio.duration);
+      if (seekbar) seekbar.value = (audio.currentTime / audio.duration) * 100;
+      if (curTimeEl) curTimeEl.textContent = formatTime(audio.currentTime);
+      if (durTimeEl) durTimeEl.textContent = formatTime(audio.duration);
     }
   });
 
   audio.addEventListener('loadedmetadata', () => {
-    durTimeEl.textContent = formatTime(audio.duration);
+    if (durTimeEl) durTimeEl.textContent = formatTime(audio.duration);
   });
 
   audio.addEventListener('ended', () => {
-    // Loop or next track
-    const nextIdx = (currentTrackIdx + 1) % tracks.length;
-    loadTrack(nextIdx, true);
+    loadTrack((currentTrackIdx + 1) % tracks.length, true);
   });
 
   if (seekbar) {
@@ -158,35 +168,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   pillSongs.forEach((pill, idx) => {
-    pill.addEventListener('click', () => {
-      loadTrack(idx, true);
-    });
+    pill.addEventListener('click', () => loadTrack(idx, true));
   });
 
-  // Next / Prev buttons
   const prevBtn = document.getElementById('webPrevBtn');
   const nextBtn = document.getElementById('webNextBtn');
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      const prevIdx = (currentTrackIdx - 1 + tracks.length) % tracks.length;
-      loadTrack(prevIdx, true);
+      loadTrack((currentTrackIdx - 1 + tracks.length) % tracks.length, true);
     });
   }
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      const nextIdx = (currentTrackIdx + 1) % tracks.length;
-      loadTrack(nextIdx, true);
+      loadTrack((currentTrackIdx + 1) % tracks.length, true);
     });
   }
 
-  // 3. FAQ ACCORDION
+  // 4. FAQ ACCORDION
   const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
+  faqItems.forEach((item) => {
     const question = item.querySelector('.faq-question');
     if (!question) return;
     question.addEventListener('click', () => {
       const isOpen = item.classList.contains('active');
-      faqItems.forEach(i => {
+      faqItems.forEach((i) => {
         i.classList.remove('active');
         const q = i.querySelector('.faq-question');
         if (q) q.setAttribute('aria-expanded', 'false');
@@ -198,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. MOBILE MENU & DRAWER CONTROLLER
+  // 5. MOBILE DRAWER
   const menuToggle = document.getElementById('menuToggle');
   const mobileNav = document.getElementById('mobileNav');
   const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
@@ -219,47 +224,31 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
-  // Expose globally for inline onclick handlers
   window.closeMobileNav = closeMobileNav;
   window.openMobileNav = openMobileNav;
 
   if (menuToggle) {
     menuToggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (mobileNav && mobileNav.classList.contains('open')) {
-        closeMobileNav();
-      } else {
-        openMobileNav();
-      }
+      if (mobileNav && mobileNav.classList.contains('open')) closeMobileNav();
+      else openMobileNav();
     });
   }
-
-  if (mobileNavClose) {
-    mobileNavClose.addEventListener('click', closeMobileNav);
-  }
-
-  if (mobileNavBackdrop) {
-    mobileNavBackdrop.addEventListener('click', closeMobileNav);
-  }
-
-  mobileNavLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      closeMobileNav();
-    });
-  });
-
+  if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
+  if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', closeMobileNav);
+  mobileNavLinks.forEach((link) => link.addEventListener('click', closeMobileNav));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileNav && mobileNav.classList.contains('open')) {
       closeMobileNav();
     }
   });
 
-  // 5. FETCH LIVE API INFO (syncs Android, iOS & Windows sizes everywhere)
+  // 6. SYNC LIVE PLATFORM SIZES FROM /api/info
   fetch('/api/info?t=' + Date.now(), { cache: 'no-store' })
-    .then(res => res.json())
-    .then(data => {
+    .then((res) => res.json())
+    .then((data) => {
       if (data.platform && data.platform.android && data.platform.android.fileSize) {
-        document.querySelectorAll('[data-apk-size]').forEach(el => {
+        document.querySelectorAll('[data-apk-size]').forEach((el) => {
           el.textContent = data.platform.android.fileSize;
         });
       }
@@ -274,4 +263,3 @@ document.addEventListener('DOMContentLoaded', () => {
     })
     .catch(() => {});
 });
-

@@ -1,18 +1,18 @@
 {
   "appName": "MUSENIX Musical",
   "version": "2.4.2",
-  "releaseDate": "2026-12-11",
+  "releaseDate": "2026-12-31",
   "tagline": "Feel The Music, Live The Moment.",
   "creator": "MUSENIX ミュージカル",
   "highlights": [
     "83 Lagu Penuh Tertanam Siap Putar Offline Tanpa Internet (0 ms Anti-Delay)",
-    "Mesin Pemutar Instan + Smart Auto-Cache & Preload Lagu Berikutnya",
+    "Mesin Video Anti-Putus (1.5 MB Chunked Prefetch) + Smart TV Grid 3 Video per Baris",
+    "Dukungan Google Assistant & Voice Remote Android TV (Kartu Thumbnail Asli & ACTION_ASSIST)",
     "Import Playlist & Album Spotify Publik ke Mode Musik",
-    "Dukungan Universal Android TV & Google TV (ARMv7 32-bit + ARM64 64-bit, Leanback Launcher & WiFi Cast TV)",
-    "Putar Video di Latar Belakang & Mode PiP Melayang anti-jeda",
-    "Unduh Video Offline (MP4) + simpan otomatis ke Galeri Movies/MUSENIX",
-    "Kenali Lagu nyata via mikrofon & database lirik LRCLIB",
-    "Pasangan Musik Terdekat (GPS), saling ikuti profil & Chat DM 1-on-1"
+    "Unduh Video Offline (MP4) + simpan otomatis ke Galeri Movies/MUSENIX & Mode PiP Melayang",
+    "Kenali Lagu nyata via mikrofon & database lirik sinkron LRCLIB",
+    "Pasangan Musik Terdekat (GPS), saling ikuti profil & Chat DM 1-on-1",
+    "Chat Global dengan pembersihan otomatis pesan lebih dari 7 hari"
   ],
   "platform": {
     "android": {
