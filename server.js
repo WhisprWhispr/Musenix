@@ -143,7 +143,9 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       appName: 'MUSENIX Musical',
-      version: '2.4.3',
+      version: '2.4.4',
+      buildCode: 9,
+      releaseDate: '2027-01-01',
       tagline: 'Feel The Music, Live The Moment.',
       creator: 'MUSENIX ミュージカル',
       platform: {
