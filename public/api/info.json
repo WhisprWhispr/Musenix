@@ -1,10 +1,11 @@
 {
   "appName": "MUSENIX Musical",
-  "version": "2.4.3",
-  "releaseDate": "2026-12-31",
+  "version": "2.4.4",
+  "releaseDate": "2027-01-01",
   "tagline": "Feel The Music, Live The Moment.",
   "creator": "MUSENIX ミュージカル",
   "highlights": [
+    "Desain ulang Studio Obsidian UI/UX penuh: bersih, konsisten, responsif di HP, Tablet, Smart TV & Desktop",
     "83 Lagu Penuh Tertanam Siap Putar Offline Tanpa Internet (0 ms Anti-Delay)",
     "Mesin Video Anti-Putus (1.5 MB Chunked Prefetch) + Smart TV Grid 3 Video per Baris",
     "Dukungan Google Assistant & Voice Remote Android TV (Kartu Thumbnail Asli & ACTION_ASSIST)",
@@ -20,8 +21,8 @@
       "downloadUrl": "/downloads/MUSENIX-Musical.apk",
       "fileName": "MUSENIX Musical.apk",
       "fileSize": "195.8 MB",
-      "fileSizeBytes": 195837543,
-      "lastUpdated": "2026-12-31T09:50:00.000Z",
+      "fileSizeBytes": 195836846,
+      "lastUpdated": "2026-12-31T18:32:00.000Z",
       "minSdk": "Android 7.0 (Nougat) +"
     },
     "ios": {
